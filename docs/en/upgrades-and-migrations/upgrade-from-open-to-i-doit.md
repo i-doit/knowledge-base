@@ -63,8 +63,8 @@ Unlike i-doit open, i-doit has a comprehensive [permissions system](../efficient
 
 To get full access:
 
-1. Navigate to **Administration → Permissions System → Reset Permissions System**.
-2. Enter the credentials for the [Admin Center](../administration/admin-center.md) .
+1. Navigate to **Administration → User permissions → Debug permission system**.
+2. Enter the credentials for the [Admin Center](../administration/admin-center.md) and click **Execute**.
 
 Then configure the permissions for other persons and person groups.
 
