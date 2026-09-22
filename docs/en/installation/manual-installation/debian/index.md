@@ -44,16 +44,16 @@ to install:
 
 ```shell
 apt update
-apt install apache2 php8.4-fpm mariadb-client mariadb-server memcached unzip sudo moreutils php php-{bcmath,cli,common,curl,gd,imagick,json,ldap,mbstring,memcached,mysql,pgsql,soap,xml,zip}
+apt install apache2 libapache2-mod-fcgid mariadb-client mariadb-server memcached unzip sudo moreutils php-{bcmath,cli,common,curl,fpm,gd,imagick,ldap,mbstring,memcached,mysql,opcache,pgsql,soap,xml,zip}
 ```
 
 ## Configuration
 
 The installed packages for Apache web server, PHP, and MariaDB already come with configuration files. It is recommended to store custom settings in separate files rather than modifying the existing configuration files. With each package upgrade, any divergent settings would be flagged or overwritten. The default configuration settings are supplemented or overridden by the custom ones.
 
-### PHP
+### PHP-FPM
 
-First, a new file is created and populated with the required settings:
+PHP runs as **PHP-FPM** and is connected to the Apache web server via `mod_proxy_fcgi`, exactly as the [idoit-install script](../../automatic-installation.md) sets it up. First, a new file is created and populated with the required settings:
 
 ```shell
 sudo nano /etc/php/8.4/mods-available/i-doit.ini
@@ -108,10 +108,10 @@ sudo nano /etc/apache2/sites-available/i-doit.conf
 <!-- cSpell:disable -->
 ```shell
 <VirtualHost *:80>
-        ServerAdmin i-doit@example.net
+    ServerAdmin i-doit@example.net
 
-        DocumentRoot /var/www/html
-        DirectoryIndex index.php
+    DirectoryIndex index.php
+    DocumentRoot /var/www/html
 
     <Directory /var/www/html>
         ## See https://httpd.apache.org/docs/2.2/mod/core.html#allowoverride
