@@ -902,8 +902,6 @@ If prompted, overwrite everything by entering **A**.
 
 In the web interface updater, verify that the update to version 35 is displayed and selected, then perform the update.
 
-[![Update from 31 to 35: select version 35 in the updater](../assets/images/en/upgrades-and-migrations/update-to-39/updater-31-to-35.png)](../assets/images/en/upgrades-and-migrations/update-to-39/updater-31-to-35.png)
-
 !!! success "**Check the update logs**"
     Please take the time to review the logs and check whether an error has occurred.
 

@@ -902,8 +902,6 @@ Wenn du gefragt wirst, überschreibst du alles, indem du **A** eingibst.
 
 Prüfe im Web-Interface-Updater, ob das Update auf Version 35 angezeigt und ausgewählt ist, und führe dann das Update durch.
 
-[![Aktualisierung von 31 auf 35: Version 35 im Updater auswählen](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-31-to-35.png)](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-31-to-35.png)
-
 !!! success "**Überprüfe die Update-Logs**"
     Nimm dir bitte die Zeit, die Logs durchzusehen und zu prüfen, ob ein Fehler aufgetreten ist.
 
