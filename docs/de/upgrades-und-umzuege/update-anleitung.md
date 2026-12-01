@@ -705,7 +705,7 @@ Wähle im Webinterface das Update auf Version 20 aus und führe das Update durch
 !!! note "**Lizenz erforderlich**"
     Der Updater bietet nur Updates an, wenn eine gültige Lizenz aktiviert ist. Sonst erscheint die Meldung "Your licence does not allow any updates" (deine Lizenz erlaubt keine Updates). [Aktiviere zuerst deinen Lizenz-Token](../wartung-und-betrieb/lizenzierung.md).
 
-[![Aktualisierung von 1.19 auf 20](../assets/images/de/upgrades-und-umzuege/update-anleitung-1.7.4-bis-31/12-u18-119.png)](../assets/images/de/upgrades-und-umzuege/update-anleitung-1.7.4-bis-31/12-u18-119.png)
+[![Aktualisierung von 1.19 auf 20: Version 20 im Updater auswählen](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-119-to-20.png)](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-119-to-20.png)
 
 !!! success "**Überprüfe die Update-Logs**"
     Nimm dir bitte die Zeit, um die Logs durchzusehen und zu überprüfen, ob ein Fehler aufgetreten ist.
@@ -724,7 +724,7 @@ Wenn du dazu aufgefordert wirst, überschreibe alles, indem du **A** eingibst.
 
 Überprüfe im Webinterface des Updaters, ob das Update auf Version 29 angezeigt und ausgewählt ist, und führst du dann das Update durch.
 
-[![Aktualisierung von 20 auf 29](../assets/images/de/upgrades-und-umzuege/update-anleitung-1.7.4-bis-31/13-u18-119.png)](../assets/images/de/upgrades-und-umzuege/update-anleitung-1.7.4-bis-31/13-u18-119.png)
+[![Aktualisierung von 20 auf 29: Version 29 im Updater auswählen](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-20-to-29.png)](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-20-to-29.png)
 
 !!! success "**Überprüfe die Update-Logs**"
     Nimm dir bitte die Zeit, um die Logs durchzusehen und zu überprüfen, ob ein Fehler aufgetreten ist.
@@ -880,6 +880,8 @@ Wenn du gefragt wirst, überschreibst du alles, indem du **A** eingibst.
 
 Prüfe im Web-Interface-Updater, ob das Update auf Version 31 angezeigt und ausgewählt ist, und führe dann das Update durch.
 
+[![Aktualisierung von 29 auf 31: Version 31 im Updater auswählen](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-29-to-31.png)](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-29-to-31.png)
+
 !!! success "**Überprüfe die Update-Logs**"
     Nimm dir bitte die Zeit, die Logs durchzusehen und zu prüfen, ob ein Fehler aufgetreten ist.
 
@@ -899,6 +901,8 @@ sudo -u www-data unzip idoit-35-update.zip
 Wenn du gefragt wirst, überschreibst du alles, indem du **A** eingibst.
 
 Prüfe im Web-Interface-Updater, ob das Update auf Version 35 angezeigt und ausgewählt ist, und führe dann das Update durch.
+
+[![Aktualisierung von 31 auf 35: Version 35 im Updater auswählen](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-31-to-35.png)](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-31-to-35.png)
 
 !!! success "**Überprüfe die Update-Logs**"
     Nimm dir bitte die Zeit, die Logs durchzusehen und zu prüfen, ob ein Fehler aufgetreten ist.
@@ -928,6 +932,8 @@ sudo -u www-data unzip idoit-39-update.zip
 Wenn du gefragt wirst, überschreibst du alles, indem du **A** eingibst.
 
 Prüfe im Web-Interface-Updater, ob das Update auf Version 39 angezeigt und ausgewählt ist, und führe dann das Update durch.
+
+[![Aktualisierung von 35 auf 39: Version 39 im Updater auswählen](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-35-to-39.png)](../assets/images/de/upgrades-und-umzuege/update-auf-39/updater-35-to-39.png)
 
 !!! success "**Überprüfe die Update-Logs**"
     Nimm dir bitte die Zeit, die Logs durchzusehen und zu prüfen, ob ein Fehler aufgetreten ist.

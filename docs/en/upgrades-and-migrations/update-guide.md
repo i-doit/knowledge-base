@@ -705,7 +705,7 @@ In the web interface, select the update to version 20 and perform the update. Th
 !!! note "**License required**"
     The updater only offers updates if a valid license is activated. Otherwise it shows the message "Your licence does not allow any updates". [Activate your license token](../maintenance-and-operation/licensing.md) first.
 
-[![Update from 1.19 to 20](../assets/images/en/upgrades-and-migrations/update-from-1.7.4-to-1.19/12-u18-119.png)](../assets/images/en/upgrades-and-migrations/update-from-1.7.4-to-1.19/12-u18-119.png)
+[![Update from 1.19 to 20: select version 20 in the updater](../assets/images/en/upgrades-and-migrations/update-to-39/updater-119-to-20.png)](../assets/images/en/upgrades-and-migrations/update-to-39/updater-119-to-20.png)
 
 !!! success "**Check the update logs**"
     Please take the time to review the logs and check whether an error has occurred.
@@ -724,7 +724,7 @@ If prompted, overwrite everything by entering **A**.
 
 In the web interface of the updater, verify that the update to version 29 is displayed and selected, then perform the update.
 
-[![Update from 20 to 29](../assets/images/en/upgrades-and-migrations/update-from-1.7.4-to-1.19/13-u18-119.png)](../assets/images/en/upgrades-and-migrations/update-from-1.7.4-to-1.19/13-u18-119.png)
+[![Update from 20 to 29: select version 29 in the updater](../assets/images/en/upgrades-and-migrations/update-to-39/updater-20-to-29.png)](../assets/images/en/upgrades-and-migrations/update-to-39/updater-20-to-29.png)
 
 !!! success "**Check the update logs**"
     Please take the time to review the logs and check whether an error has occurred.
@@ -880,6 +880,8 @@ If prompted, overwrite everything by entering **A**.
 
 In the web interface updater, verify that the update to version 31 is displayed and selected, then perform the update.
 
+[![Update from 29 to 31: select version 31 in the updater](../assets/images/en/upgrades-and-migrations/update-to-39/updater-29-to-31.png)](../assets/images/en/upgrades-and-migrations/update-to-39/updater-29-to-31.png)
+
 !!! success "**Check the update logs**"
     Please take the time to review the logs and check whether an error has occurred.
 
@@ -899,6 +901,8 @@ sudo -u www-data unzip idoit-35-update.zip
 If prompted, overwrite everything by entering **A**.
 
 In the web interface updater, verify that the update to version 35 is displayed and selected, then perform the update.
+
+[![Update from 31 to 35: select version 35 in the updater](../assets/images/en/upgrades-and-migrations/update-to-39/updater-31-to-35.png)](../assets/images/en/upgrades-and-migrations/update-to-39/updater-31-to-35.png)
 
 !!! success "**Check the update logs**"
     Please take the time to review the logs and check whether an error has occurred.
@@ -928,6 +932,8 @@ sudo -u www-data unzip idoit-39-update.zip
 If prompted, overwrite everything by entering **A**.
 
 In the web interface updater, verify that the update to version 39 is displayed and selected, then perform the update.
+
+[![Update from 35 to 39: select version 39 in the updater](../assets/images/en/upgrades-and-migrations/update-to-39/updater-35-to-39.png)](../assets/images/en/upgrades-and-migrations/update-to-39/updater-35-to-39.png)
 
 !!! success "**Check the update logs**"
     Please take the time to review the logs and check whether an error has occurred.
