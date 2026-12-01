@@ -13,6 +13,7 @@ This page describes the evaluations provided with the ISMS add-on in **i-doit**.
 * The add-on ships **one variable report** and **nine report views** of type *ISMS*.
 * All contents are designed so you can quickly filter and customize them in practice.
 * When the option is activated, views can be **filtered by location rights** (see *Optionally Settings* in the configuration).
+* The four risk report views are **paged** with the standard i-doit report pager (since ISMS 1.7.0, see [Paging in the risk report views](#paging-in-the-risk-report-views)).
 
 * * *
 
@@ -30,6 +31,23 @@ This page describes the evaluations provided with the ISMS add-on in **i-doit**.
 | Report View      | **ISMS Scope**                              | Shows all objects (with object type and location) whose **ISMS relevance = "Yes"**.                                                                                                                                                                                                         | Filters: *Scope*, *Location*.                                                                                               |
 | Report View      | **ISMS Risk Assessment (object-based)**     | Like "ISMS Risk Assessment", additionally filterable by **individual objects**; offers **CSV export**.                                                                                                                                                                                      | Object filter; CSV export.                                                                                                  |
 | Report View      | **ISMS Residual Risk by Level**             | Analogous display to "ISMS Risk by Level", but **after** measures (residual risk).                                                                                                                                                                                                          | -                                                                                                                           |
+
+* * *
+
+## Paging in the risk report views
+
+Since ISMS 1.7.0, the following report views show the risk assessments page by page instead of loading all rows at once. This keeps them fast even with thousands of risk assessments:
+
+* **ISMS Risk by Risk Class**
+* **ISMS Risk Assessment**
+* **ISMS Risk Treatment Plan (RTP)**
+* **ISMS Risk Assessment (object-based)**
+
+The pager at the top of each view is the same as in the other i-doit reports: buttons for the first, previous, next and last page, an input field for the page number, the total number of pages and the number of matches.
+
+* **Rows per page:** 100 by default. You can change the value with the tenant setting **"Rows per page in the risk report views"** in the *ISMS* section of the tenant settings.
+* **Events** are always shown in full and are not split across pages.
+* The **CSV export** of the view "ISMS Risk Assessment (object-based)" always contains all rows, not just the current page.
 
 * * *
 
