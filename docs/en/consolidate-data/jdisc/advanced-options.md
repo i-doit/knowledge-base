@@ -40,7 +40,7 @@ Through the mapping you define **which data from JDisc is written to which categ
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Select categories**                | Defines **which categories** are populated during import. Only those categories are listed that the import process can handle (e.g. Ports, Software, VLANs, etc.). If no category is selected, only the General category is populated.                   |
 | **MAC filter** (hidden)              | Only visible if you have selected the **Port** or **FC Port** category. Here you can create a **whitelist** or **blacklist** for MAC addresses (one address per line). This allows you to exclude certain devices, for example. |
-| **Import network interfaces as** | Determines in which category the JDisc-discovered network interfaces are created (e.g. as normal ports or as special connectors). This allows you to map differences between physical and virtual network interfaces.                |
+| **Import network interfaces as** | Determines in which category the network interfaces found by JDisc are created: **Category: Interface**, **Category: Chassis (Assigned devices)** or **Category: Interface and chassis (Assigned devices)**. Virtual network interfaces are not affected by this option, they are always imported into the **Logical ports** category. |
 
 ## :material-apps: Software import
 

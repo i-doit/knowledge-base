@@ -40,7 +40,7 @@ Weitere Details zur Matching-Strategie siehe: [Objektidentifikation bei Importen
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Kategorien auswählen**                | Legt fest, **welche Kategorien** beim Import befüllt werden. Es werden nur jene Kategorien aufgelistet, die der Import verarbeiten kann (z.B. Ports, Software, VLANs etc.). Wird keine Kategorie gewählt, wird nur die Allgemein Kategorie befüllt.                   |
 | **MAC-Filter** (versteckt)              | Ist nur sichtbar, wenn du die Kategorie **Port** oder **FC-Port** ausgewählt hast. Hier kannst du eine **Whitelist** bzw. **Blacklist** für MAC-Adressen anlegen (jeweils eine Adresse pro Zeile). Auf diese Weise lassen sich z.B. bestimmte Geräte ausschließen. |
-| **Netzwerk Interfaces importieren als** | Bestimmt, in welcher Kategorie die JDisc-erfassten Netzwerk-Schnittstellen angelegt werden (z.B. als normale Ports oder als spezielle Anschlüsse). So lassen sich Unterschiede zwischen physikalischen und virtuellen Netzwerkschnittstellen abbilden.                |
+| **Netzwerk Interfaces importieren als** | Bestimmt, in welcher Kategorie die von JDisc gefundenen Netzwerk-Schnittstellen angelegt werden: **Kategorie: Interface**, **Kategorie: Chassis (Zugewiesene Geräte)** oder **Kategorie: Interface und Chassis (Zugewiesene Geräte)**. Virtuelle Netzwerkschnittstellen sind von dieser Option nicht betroffen, sie werden immer in die Kategorie **Logische Netzwerkports** importiert. |
 
 ## :material-apps: Software-Import
 
