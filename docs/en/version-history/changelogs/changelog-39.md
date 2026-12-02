@@ -5,6 +5,14 @@ search:
 
 # Changelog 39
 <!-- cSpell:disable -->
+## 39.3
+
+[Task][Security]                         Build the password reset link from the configured base URL<br>
+
+## 39.2
+
+[Bug][Security]                          Fix empty language profile export and harden custom translation security<br>
+
 ## 39.1
 
 [Bug][Add-on & Subscription Center]      Prevent HTTP 500 after an i-doit update through the Add-on & Subscription Center<br>

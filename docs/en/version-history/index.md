@@ -12,6 +12,8 @@ When was each release of i-doit published?
 | Version                | Date          | Release Notes                                                    | Changelog                                                                    |
 | ---------------------- | -------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | 2026<br>               |                |                                                                  |                                                                              |
+| 39.3                   | 26.11.2026     |                                                                  | **[Changelog](./changelogs/changelog-39.md#393)**                            |
+| 39.2                   | 09.11.2026     |                                                                  | **[Changelog](./changelogs/changelog-39.md#392)**                            |
 | 39.1                   | 20.10.2026     |                                                                  | **[Changelog](./changelogs/changelog-39.md#391)**                            |
 | **39**                 | **09.10.2026** | **[Release Notes](./release-notes/release-notes-39.md)**         | **[Changelog](./changelogs/changelog-39.md)**                                |
 | **38**                 | **10.03.2026** | **[Release Notes](./release-notes/release-notes-38.md)**         | **[Changelog](./changelogs/changelog-38.md)**                                |
