@@ -112,7 +112,7 @@
         "?sbom:npm": "Generate SBOM for NPM dependencies",
         "sbom:npm": "cyclonedx-npm --output-format JSON --output-file _sbom/npm.json",
         "?sbom:pip": "Generate SBOM for Python dependencies",
-        "sbom:pip": "/usr/local/bin/cyclonedx-py --environment --format json --output _sbom/pip.json --force"
+        "sbom:pip": "/usr/local/bin/cyclonedx-py environment --of JSON -o _sbom/pip.json"
     },
     "os": [
         "darwin",
