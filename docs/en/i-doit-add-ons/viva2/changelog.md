@@ -10,9 +10,9 @@ lang: en
 3.3.0
 --------------------------------------------------------------------------------
 - [Bug] Protection requirement no longer inherited by group members
-- [Bug] Fix the protection needs view freezing and running out of memory when recalculating inheritance
+- [Bug] Fix exponential inheritance recomputation that freezes the Schutzbedarf view and exhausts memory
 - [Bug] Hide Export profile button in the edit view of IT-Grundschutz templates
-- [Bug] Fix an error when editing protection needs in the Assessment of protection needs view
+- [Bug] Fix Type Error when editing protection needs in the Assessment of protection needs view
 
 3.2.6
 --------------------------------------------------------------------------------

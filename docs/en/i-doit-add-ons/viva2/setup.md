@@ -52,7 +52,7 @@ Automatic adjustments during the update:
 
 ## Setup
 
-After installation, you import the IT-Grundschutz Compendium. The download is available in the [customer portal](../../administration/customer-portal.md).
+After installation, you import the IT-Grundschutz Compendium. As of VIVA2 3.3.0, the add-on ships the catalog: the start page of the add-on in i-doit offers it via the **Download** link (`catalogs.zip`). Upload this ZIP file unchanged. For earlier VIVA2 versions, the download is available in the [customer portal](../../administration/customer-portal.md).
 
 1. Open menu Add-ons → IT-Grundschutz → Compendium
 2. Select Import and upload the ZIP file of the compendium

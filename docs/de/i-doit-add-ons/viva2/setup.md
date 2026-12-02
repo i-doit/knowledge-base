@@ -52,7 +52,7 @@ Automatische Anpassungen beim Update:
 
 ## Einrichtung
 
-Nach der Installation importierst du das IT-Grundschutz Kompendium. Der Download ist im [Kundenportal](../../administration/kundenportal.md) verfügbar.
+Nach der Installation importierst du das IT-Grundschutz Kompendium. Ab VIVA2 3.3.0 liefert das Add-on den Katalog mit: Die Startseite des Add-ons in i-doit bietet ihn über den Link **Download** an (`catalogs.zip`). Lade diese ZIP-Datei unverändert hoch. Für ältere VIVA2-Versionen ist der Download im [Kundenportal](../../administration/kundenportal.md) verfügbar.
 
 1. Menü Add-ons → IT-Grundschutz → Kompendium öffnen
 2. Importieren wählen und die ZIP-Datei des Kompendiums hochladen
