@@ -13,6 +13,7 @@ Diese Seite beschreibt die mit dem ISMS-Add-on bereitgestellten Auswertungen in 
 * Das Add-on liefert **einen variablen Report** sowie **neun Report-Views** des Typs *ISMS* aus.
 * Alle Inhalte sind so gestaltet, dass du sie in der Praxis schnell filtern und anpassen kannst.
 * Bei aktivierter Option können die Views **nach Standortrechten** gefiltert werden (siehe *Optionale Einstellungen* in der Konfiguration).
+* Die vier Risiko-Report-Views sind mit dem Standard-Blätterelement der i-doit-Reports **seitenweise** aufgeteilt (ab ISMS 1.7.0, siehe [Seitenweise Anzeige der Risiko-Report-Views](#seitenweise-anzeige-der-risiko-report-views)).
 
 * * *
 
@@ -30,6 +31,23 @@ Diese Seite beschreibt die mit dem ISMS-Add-on bereitgestellten Auswertungen in 
 | Report-View      | **ISMS Geltungsbereich**                    | Zeigt alle Objekte (mit Objekttyp und Standort), deren **ISMS-Relevanz = "Ja"** ist.                                                                                                                                                                                                       | Filter: *Anwendungsbereich*, *Standort*.                                                                                    |
 | Report-View      | **ISMS Risikoeinschätzung (objektbasiert)** | Wie "ISMS Risikoeinschätzung", zusätzlich auf **einzelne Objekte** filterbar; bietet **CSV-Export**.                                                                                                                                                                                       | Objekt-Filter; CSV-Export.                                                                                                  |
 | Report-View      | **ISMS Restrisiko nach Level**              | Analoge Darstellung zu "ISMS Risiko nach Level", jedoch **nach** Maßnahmen (Restrisiko).                                                                                                                                                                                                   | -                                                                                                                           |
+
+* * *
+
+## Seitenweise Anzeige der Risiko-Report-Views
+
+Ab ISMS 1.7.0 zeigen die folgenden Report-Views die Risikoeinschätzungen seitenweise an, statt alle Zeilen auf einmal zu laden. Dadurch bleiben sie auch bei mehreren tausend Risikoeinschätzungen schnell:
+
+* **ISMS Risiko nach Risikoklasse**
+* **ISMS Risikoeinschätzung**
+* **ISMS Risikobehandlungsplan (RTP)**
+* **ISMS Risikoeinschätzung (objektbasiert)**
+
+Das Blätterelement oben in jeder View entspricht dem der übrigen i-doit-Reports: Schaltflächen für die erste, vorherige, nächste und letzte Seite, ein Eingabefeld für die Seitenzahl, die Gesamtzahl der Seiten und die Anzahl der Treffer.
+
+* **Zeilen pro Seite:** standardmäßig 100. Den Wert änderst du über die Mandanteneinstellung **"Zeilen pro Seite in den Risiko-Reportansichten"** im Abschnitt *ISMS* der Mandanteneinstellungen.
+* **Ereignisse** werden immer vollständig angezeigt und nicht auf Seiten aufgeteilt.
+* Der **CSV-Export** der View "ISMS Risikoeinschätzung (objektbasiert)" enthält immer alle Zeilen, nicht nur die aktuelle Seite.
 
 * * *
 
