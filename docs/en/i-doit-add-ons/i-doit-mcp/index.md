@@ -17,6 +17,7 @@ The assistant always works with the permissions of the person its access token b
     - i-doit 39 or newer. The address the AI client connects to (`src/mcp.php`) is part of i-doit 39.
     - The [i-doit API add-on](../api/index.md), installed and active. Without it, category data cannot be read. Object types, the search and the general data of an object work without it.
     - The JSON-RPC API switched on for the tenant: **Activate JSON-RPC API** under **Administration → Add-ons → JSON-RPC API** has to be set to **Yes**. While it is off, every request of an AI client is refused.
+    - A license for the i-doit MCP add-on, installed in the [Admin Center](../../administration/admin-center.md#licenses). This is required from version 1.1.2. An evaluation license works as well, the pages of the add-on then show the days remaining. Without a license, AI clients can still connect, but every request for data is refused and the pages of the add-on show a notice.
     - An AI client that supports MCP over HTTP.
 
 !!! warning "Apache with AllowOverride None"
@@ -185,4 +186,7 @@ The **Request log** page lists every request of the AI clients with time, person
 
 | Version | Date | Changelog |
 | --- | --- | --- |
-| 1.1.1 | 2026-10-09 | Initial release |
+| 1.1.2 | 2026-11-10 | [Bug] Contact assignments returned the password hash of the assigned person<br>[Bug] A drop-down value given as its title could be accepted and saved as empty<br>[Bug] Drop-downs did not accept the title shown in i-doit, only ids or constants<br>[Bug] An application version title could be assigned from another application<br>[Task] Drop-down values listed with their constants; fields of other categories say how to create an entry<br>[Task] Saves report drop-down values that were not stored as given<br>[Task] The connection's instructions say whether writing and purging are open, and that a reconnect shows a change<br>[Task] The add-on requires a licence |
+| 1.1.1 | 2026-10-09 | [Task] Settings moved to Administration > Add-ons > i-doit MCP<br>[Task] Changes made through MCP run i-doit's own follow-up logic (search index, inventory numbers, IP checks)<br>[Task] Objects open for editing in i-doit are not changed through MCP<br>[Bug] Passwords and other credentials could be read or written through MCP<br>[Bug] Adding drop-down entries did not require the right to edit that list<br>[Bug] A dry run could create drop-down entries<br>[Bug] Purging the entry of a single-value category did nothing<br>[Bug] Object type groups could not be listed<br>[Bug] Creating an object from a template failed |
+| 1.1.0 | - | Implement 'write' capabilities |
+| 1.0.0 | - | Initial release |
