@@ -392,8 +392,8 @@ So abgelegte Add-ons werden bei jedem Start neu verlinkt und überleben damit Ne
 === "Abgeleitetes Image"
 
     ```dockerfile
-    FROM registry.on.ops.docupike.net/i-doit/app:38
-    COPY --chown=33:33 de_custom.inc.php en_custom.inc.php /var/www/idoit/updates/versions/38/files/src/lang/
+    FROM registry.on.ops.docupike.net/i-doit/app:39
+    COPY --chown=33:33 de_custom.inc.php en_custom.inc.php /var/www/idoit/updates/versions/39/files/src/lang/
     ```
 
     Baue es, ersetze das `image:` des `app`-Services durch dein Tag und führe `docker compose up -d` aus. Nach jedem Image-Update neu bauen.
@@ -404,7 +404,7 @@ So abgelegte Add-ons werden bei jedem Start neu verlinkt und überleben damit Ne
       app:
         volumes:
           - app:/data/data
-          - ./lang/de_custom.inc.php:/var/www/idoit/updates/versions/38/files/src/lang/de_custom.inc.php
+          - ./lang/de_custom.inc.php:/var/www/idoit/updates/versions/39/files/src/lang/de_custom.inc.php
     ```
 
     Die Datei muss für den Webserver-Benutzer (UID 33) beschreibbar sein, sonst scheitert das Speichern unter **Mehrsprachigkeit**. Passe die Version im Pfad nach einem Update an.

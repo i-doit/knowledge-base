@@ -392,8 +392,8 @@ Changes made under **Administration → Multilingual support** (see [Multilingua
 === "Derived image"
 
     ```dockerfile
-    FROM registry.on.ops.docupike.net/i-doit/app:38
-    COPY --chown=33:33 de_custom.inc.php en_custom.inc.php /var/www/idoit/updates/versions/38/files/src/lang/
+    FROM registry.on.ops.docupike.net/i-doit/app:39
+    COPY --chown=33:33 de_custom.inc.php en_custom.inc.php /var/www/idoit/updates/versions/39/files/src/lang/
     ```
 
     Build it, replace the `image:` of the `app` service with your tag and run `docker compose up -d`. Rebuild after every image update.
@@ -404,7 +404,7 @@ Changes made under **Administration → Multilingual support** (see [Multilingua
       app:
         volumes:
           - app:/data/data
-          - ./lang/de_custom.inc.php:/var/www/idoit/updates/versions/38/files/src/lang/de_custom.inc.php
+          - ./lang/de_custom.inc.php:/var/www/idoit/updates/versions/39/files/src/lang/de_custom.inc.php
     ```
 
     The file must be writable by the web server user (UID 33), otherwise saving in **Multilingual support** fails. Adjust the version in the path after an update.
