@@ -522,7 +522,7 @@ sudo docker compose logs --tail 100 app
 Manche Add-ons, zum Beispiel der Checkmk-Connector mit seinem Werkzeug `idoitcmk`, benötigen die PHP-Erweiterung `calendar`. Das offizielle `app`-Image bringt sie nicht mit, das Add-on bricht mit `requires the extension "calendar"` ab. Ergänze die Erweiterung in einem abgeleiteten Image:
 <!-- cSpell:disable -->
 ```dockerfile
-FROM registry.on.ops.docupike.net/i-doit/app:38
+FROM registry.on.ops.docupike.net/i-doit/app:39
 USER root
 RUN docker-php-ext-install calendar
 USER www-data

@@ -522,7 +522,7 @@ sudo docker compose logs --tail 100 app
 Some add-ons, for example the Checkmk connector with its `idoitcmk` tool, require the PHP extension `calendar`. The official `app` image does not ship it, so the add-on aborts with `requires the extension "calendar"`. Add the extension in a derived image:
 <!-- cSpell:disable -->
 ```dockerfile
-FROM registry.on.ops.docupike.net/i-doit/app:38
+FROM registry.on.ops.docupike.net/i-doit/app:39
 USER root
 RUN docker-php-ext-install calendar
 USER www-data
