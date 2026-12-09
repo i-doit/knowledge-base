@@ -177,6 +177,32 @@ Mit diesen Schlüsseln steuerst du, wie i-doit den Login nach zu vielen Fehlvers
 | `system.security.login-throttle.lockout` | `900` | Dauer der Sperre in Sekunden. |
 | `system.security.login-throttle.trusted-proxies` | (leer) | Kommagetrennte IP-Adressen vertrauenswürdiger Reverse Proxies. Nur bei Anfragen von diesen Adressen wird die IP-Adresse des Clients aus dem Header `X-Forwarded-For` übernommen. Läuft i-doit hinter einem Reverse Proxy und ist der Schlüssel leer, teilen sich alle Benutzer die IP-Adresse des Proxys. |
 
+#### Was Benutzer bei einer Sperre sehen
+
+Bis zur Grenze zeigt der Login bei jedem Fehlversuch die übliche Meldung **Invalid username or password!**. Ist die Grenze erreicht, lehnt i-doit jeden weiteren Versuch ab, auch mit dem richtigen Passwort, und zeigt die Meldung **Too many failed login attempts. Please try again later.** Die Meldung erscheint immer auf Englisch.
+
+[![Login-Sperre nach zu vielen Fehlversuchen](../assets/images/de/administration/admin-center/login-sperre.png)](../assets/images/de/administration/admin-center/login-sperre.png)
+
+- Der Webserver antwortet während der Sperre mit dem HTTP-Status `429` und nennt im Header `Retry-After` die verbleibende Zeit in Sekunden.
+- Weitere Versuche während der Sperre verlängern sie nicht.
+- Eine erfolgreiche Anmeldung vor Erreichen der Grenze setzt den Zähler zurück.
+- Weil auch je IP-Adresse gezählt wird, trifft eine Sperre alle Benutzer, die sich von derselben IP-Adresse anmelden, zum Beispiel hinter einem gemeinsamen Proxy oder NAT.
+
+#### Sperre vorzeitig aufheben
+
+Die Sperre endet nach der eingestellten Dauer von selbst. Eine Schaltfläche zum Entsperren einzelner Benutzer gibt es nicht. Muss sich ein gesperrter Benutzer sofort anmelden, gehst du so vor:
+
+1. Melde dich im Admin-Center an und öffne **System settings → Expert settings**.
+2. Setze `system.security.login-throttle.active` auf `0` und speichere. Der Login ist sofort wieder möglich.
+3. Setze den Wert danach wieder auf `1`.
+
+!!! warning "Die Sperre wird dabei nicht gelöscht"
+    Solange der Schlüssel auf `0` steht, ist der Login gar nicht geschützt. Die bestehende Sperre bleibt gespeichert: Schaltest du den Schutz wieder ein, bevor sie abgelaufen ist, gilt sie bis zu ihrem Ablauf weiter.
+
+#### Login des Admin-Centers
+
+Das Admin-Center zählt Fehlversuche getrennt vom normalen Login und nur je IP-Adresse. Nach zu vielen Fehlversuchen erscheint die Meldung **Too many failed attempts. Please try again later.** Mit dem richtigen Passwort kommst du auch während der Sperre hinein. Du kannst dich als Administrator also nicht selbst aussperren.
+
 ### Logging und Debug
 
 | Key                   | Standard | Was passiert wenn du es änderst?                                                                                              |

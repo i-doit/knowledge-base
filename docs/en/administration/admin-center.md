@@ -177,6 +177,32 @@ These keys control how i-doit blocks the login after too many failed attempts. F
 | `system.security.login-throttle.lockout` | `900` | Duration of the block in seconds. |
 | `system.security.login-throttle.trusted-proxies` | (empty) | Comma separated IP addresses of trusted reverse proxies. Only for requests from these addresses is the client IP address taken from the `X-Forwarded-For` header. If i-doit runs behind a reverse proxy and this key is empty, all users share the IP address of the proxy. |
 
+#### What users see when the login is blocked
+
+Up to the limit, the login shows the usual message **Invalid username or password!** for each failed attempt. Once the limit is reached, i-doit rejects every further attempt, even with the correct password, and shows the message **Too many failed login attempts. Please try again later.** The message is always displayed in English.
+
+[![Login blocked after too many failed attempts](../assets/images/de/administration/admin-center/login-sperre.png)](../assets/images/de/administration/admin-center/login-sperre.png)
+
+- While the login is blocked, the web server responds with HTTP status `429` and states the remaining time in seconds in the `Retry-After` header.
+- Further attempts during the block do not extend it.
+- A successful login before the limit is reached resets the counter.
+- Because attempts are also counted per IP address, a block affects all users who log in from the same IP address, for example behind a shared proxy or NAT.
+
+#### Lifting a block early
+
+The block ends on its own after the configured duration. There is no button to unblock individual users. If a blocked user has to log in immediately, proceed as follows:
+
+1. Log in to the Admin Center and open **System settings → Expert settings**.
+2. Set `system.security.login-throttle.active` to `0` and save. The login works again immediately.
+3. Set the value back to `1` afterwards.
+
+!!! warning "This does not delete the block"
+    As long as the key is set to `0`, the login is not protected at all. The existing block remains stored: if you re-enable the protection before the block has expired, it applies again until it expires.
+
+#### Login of the Admin Center
+
+The Admin Center counts failed attempts separately from the regular login and only per IP address. After too many failed attempts the message **Too many failed attempts. Please try again later.** is displayed. With the correct password you still get in during the block, so you cannot lock yourself out as an administrator.
+
 ### Logging and debug
 
 | Key | Default | What happens when you change it? |
