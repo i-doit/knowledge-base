@@ -12,6 +12,7 @@ lang: en
 | :---------- | :--------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------- |
 | Update 39.3 | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-39.3-update.zip){ .md-button} | `ee2b98e1dd62bbeaf71285e3de59246314af4169821b4d909540468710eb7360` |
 | Update 39.2 | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-39.2-update.zip){ .md-button} | `a468450daeff4b6e8f5c067e2e70c113bd5dafff2c5adea485afea486c8def3c` |
+| Update 39.1 | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-39.1-update.zip){ .md-button} | `ff88b8a84fec7d5daaaf008e0c06572ba2c27f9e91ed18d96b313b209508433d` |
 | Update 39   | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-39-update.zip){ .md-button}   | `5d8c088b340b06a96bdb73f8423bd19e20fb75a9b3825fded9763010dbd21725` |
 | Update 38   | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-38-update.zip){ .md-button}   | `5acf76969c3d06aeb10dc427f338e07f8e1edab980cdc626cb7c26b9e43571d6` |
 | Update 37   | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-37-update.zip){ .md-button}   | `ee6ca6c396cf1c681258e5a1e12ca2404dcfdffde11afeb2599e6adf23ef87bf` |
@@ -49,6 +50,7 @@ lang: en
 | :----------- | :-------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------- |
 | Install 39.3 | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-39.3.zip){ .md-button} | `9ab002733d93a810ab7d835f30f747751860a89923772749b45308dc5aa41d52` |
 | Install 39.2 | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-39.2.zip){ .md-button} | `6b1e12449ee217d74ee6f7a7f732f736ae9023cb44823f7daeafa4efa4cc382c` |
+| Install 39.1 | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-39.1.zip){ .md-button} | `4d20a6bb76692360815bef5b83b8bea068cbcf412100483df60a057e35461e48` |
 | Install 39   | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-39.zip){ .md-button}   | `40ea6c3f7162bbfe3d6688930459e6c50d54fe24371d2bb32efe74bf0009ba6e` |
 | Install 38   | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-38.zip){ .md-button}   | `6e1512c2acd0b61daf9554fc93c2827a1b3d3647e79f5462975b0949788b306b` |
 | Install 37   | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-37.zip){ .md-button}   | `80ed2a573a212c99ba3180b527edfe519548901b51aaa6cf2e0b1e00edb6acec` |
