@@ -183,10 +183,10 @@ Bis zur Grenze zeigt der Login bei jedem Fehlversuch die übliche Meldung **Inva
 
 [![Login-Sperre nach zu vielen Fehlversuchen](../assets/images/de/administration/admin-center/login-sperre.png)](../assets/images/de/administration/admin-center/login-sperre.png)
 
-- Der Webserver antwortet während der Sperre mit dem HTTP-Status `429` und nennt im Header `Retry-After` die verbleibende Zeit in Sekunden.
+- i-doit antwortet während der Sperre mit dem HTTP-Status `429` und nennt im Header `Retry-After` die verbleibende Zeit in Sekunden.
 - Weitere Versuche während der Sperre verlängern sie nicht.
 - Eine erfolgreiche Anmeldung vor Erreichen der Grenze setzt den Zähler zurück.
-- Weil auch je IP-Adresse gezählt wird, trifft eine Sperre alle Benutzer, die sich von derselben IP-Adresse anmelden, zum Beispiel hinter einem gemeinsamen Proxy oder NAT.
+- Weil auch je IP-Adresse gezählt wird, sperrt i-doit nach zu vielen Fehlversuchen von einer IP-Adresse alle Benutzer, die sich von dieser Adresse anmelden, zum Beispiel hinter einem gemeinsamen Proxy oder NAT. Die Fehlversuche aller dieser Benutzer zählen dabei zusammen.
 
 #### Sperre vorzeitig aufheben
 

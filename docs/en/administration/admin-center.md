@@ -183,10 +183,10 @@ Up to the limit, the login shows the usual message **Invalid username or passwor
 
 [![Login blocked after too many failed attempts](../assets/images/de/administration/admin-center/login-sperre.png)](../assets/images/de/administration/admin-center/login-sperre.png)
 
-- While the login is blocked, the web server responds with HTTP status `429` and states the remaining time in seconds in the `Retry-After` header.
+- While the login is blocked, i-doit responds with HTTP status `429` and states the remaining time in seconds in the `Retry-After` header.
 - Further attempts during the block do not extend it.
 - A successful login before the limit is reached resets the counter.
-- Because attempts are also counted per IP address, a block affects all users who log in from the same IP address, for example behind a shared proxy or NAT.
+- Because attempts are also counted per IP address, too many failed attempts from one IP address block all users who log in from that address, for example behind a shared proxy or NAT. The failed attempts of all these users add up.
 
 #### Lifting a block early
 
