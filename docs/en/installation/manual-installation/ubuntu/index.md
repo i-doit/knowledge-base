@@ -1,10 +1,12 @@
 ---
-title: Ubuntu 24.04.1 GNU/Linux
-description: i-doit installation on Ubuntu 24.04.1
+title: Ubuntu 24.04 LTS GNU/Linux
+description: i-doit installation on Ubuntu 24.04 LTS
 icon: material/ubuntu
 status:
 lang: en
 ---
+
+!!! note "Tested with i-doit **38** and **Ubuntu 24.04.4 LTS**"
 
 We explain which packages need to be installed and configured in a few steps in this article. We use an environment without a **desktop**.
 
@@ -106,10 +108,10 @@ sudo nano /etc/apache2/sites-available/i-doit.conf
 <!-- cSpell:disable -->
 ```conf
 <VirtualHost *:80>
-        ServerAdmin i-doit@example.net
+    ServerAdmin i-doit@example.net
 
-        DocumentRoot /var/www/html
-        DirectoryIndex index.php
+    DirectoryIndex index.php
+    DocumentRoot /var/www/html
 
     <Directory /var/www/html>
         ## See https://httpd.apache.org/docs/2.2/mod/core.html#allowoverride
@@ -262,7 +264,7 @@ sudo nano /etc/apache2/sites-available/i-doit.conf
 <!-- cSpell:enable -->
 !!! note "i-doit ships custom Apache settings in files named **.htaccess**. These must be reviewed after each update and updated in the VirtualHost configuration."
 
-In the next step, the new VHost and the required Apache module **rewrite** are activated, and the Apache web server is restarted:
+In the next step, the new VHost and the required Apache modules are activated, and the Apache web server and PHP-FPM are restarted:
 
 ```shell
 sudo a2dismod mpm_prefork
