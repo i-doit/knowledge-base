@@ -107,6 +107,7 @@ lang: en
 
 | Version | Download Link                                                                                             | SHA256                                                             |
 | :------ | :-------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------- |
+| 2.5.1   | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-api-2.5.1.zip){ .md-button}  | `1adc5b12137b9a08a5a08b5b7a773eb83c40b9dcb9dcc0cb3abb1ebd847a3b2c` |
 | 2.5     | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-api-2.5.zip){ .md-button}    | `e959e9cad46f2e5831b104d0a6f147d6940697047da74339688077eadbad0248` |
 | 2.4     | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-api-2.4.zip){ .md-button}    | `972cf265775e30bba79e4056fe85b755a9df72c7d67b6e0a310a4be1d90c86d8` |
 | 2.3     | [:material-file-download: Download](https://login.i-doit.com/downloads/idoit-api-2.3.zip){ .md-button}    | `789eaeb823fc3355a91484edf3dc5edc366ef6d8fe8d9b8c920bb2a624e56e01` |
