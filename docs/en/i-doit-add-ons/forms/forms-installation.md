@@ -188,4 +188,25 @@ For the frontend to communicate with the backend, enter the previously used user
 
 [![Configuration in i-doit](../../assets/images/de/i-doit-add-ons/forms/installation/konfig-i-doit.png)](../../assets/images/de/i-doit-add-ons/forms/installation/konfig-i-doit.png)
 
+* * *
+
+## 6. Update the Forms Add-on
+
+Install the update of the Forms Add-on as described in the article [i-doit Add-ons](../index.md).
+
+The Forms backend keeps running with the old version until its service is restarted. After every update, restart the service:
+
+```shell
+sudo systemctl restart i-doit-forms
+```
+
+Check that the service is running:
+
+```shell
+sudo systemctl status i-doit-forms
+```
+
+!!! warning "Do not run `forms-service.sh` again"
+    The service from the first installation remains in place after an update. `forms-service.sh` appends the service definition to the existing unit file, so a second run leaves the file with duplicate entries and the service no longer starts.
+
 [Continue with "Using the Forms Add-on"](./create-forms.md){ .md-button .md-button--primary }

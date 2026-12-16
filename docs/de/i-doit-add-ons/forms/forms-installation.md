@@ -188,4 +188,25 @@ Damit das Frontend mit dem Backend kommunizieren kann, hinterlegst du den zuvor 
 
 [![Konfiguration in i-doit](../../assets/images/de/i-doit-add-ons/forms/installation/konfig-i-doit.png)](../../assets/images/de/i-doit-add-ons/forms/installation/konfig-i-doit.png)
 
+* * *
+
+## 6. Update des Forms Add-on
+
+Installiere das Update des Forms Add-on wie im Artikel [i-doit Add-ons](../index.md) beschrieben.
+
+Das Forms-Backend läuft mit der alten Version weiter, bis sein Dienst neu gestartet wird. Starte den Dienst deshalb nach jedem Update neu:
+
+```shell
+sudo systemctl restart i-doit-forms
+```
+
+Prüfe, ob der Dienst läuft:
+
+```shell
+sudo systemctl status i-doit-forms
+```
+
+!!! warning "`forms-service.sh` nicht erneut ausführen"
+    Der Dienst aus der Erstinstallation bleibt bei einem Update bestehen. `forms-service.sh` hängt die Dienstdefinition an die vorhandene Unit-Datei an. Ein zweiter Lauf hinterlässt doppelte Einträge, und der Dienst startet nicht mehr.
+
 [Weiter mit "Forms Add-on verwenden"](./forms-verwenden.md){ .md-button .md-button--primary }
