@@ -63,11 +63,10 @@ Aktiviere unter **Dynamic Extensions** die folgenden Erweiterungen, indem du das
 extension=gd
 extension=intl
 extension=ldap
+extension=soap
 extension=sockets
 extension=zip
 ```
-
-Aktiviere `extension=soap` nur, wenn du den OTRS-Ticket-Connector nutzt.
 
 Die Zeile `;extension=openssl` bleibt auskommentiert. XAMPP lädt OpenSSL bereits am Ende der Datei über `extension=php_openssl.dll`.
 

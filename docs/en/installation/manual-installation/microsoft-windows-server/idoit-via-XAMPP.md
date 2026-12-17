@@ -63,11 +63,10 @@ Under **Dynamic Extensions**, enable the following extensions by removing the se
 extension=gd
 extension=intl
 extension=ldap
+extension=soap
 extension=sockets
 extension=zip
 ```
-
-Enable `extension=soap` only if you use the OTRS ticket connector.
 
 The line `;extension=openssl` stays commented out. XAMPP already loads OpenSSL at the end of the file via `extension=php_openssl.dll`.
 
