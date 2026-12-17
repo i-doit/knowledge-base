@@ -35,7 +35,11 @@ Für Windows sind die [generellen Windows Systemvoraussetzungen](https://learn.m
 -   Apache Webserver **2.4**
 -   MariaDB 10.6, **10.11** (empfohlen), 11.4, 11.8 oder MySQL 5.7 (veraltet), 8.0, **8.4** (empfohlen)
 -   PHP 8.2 (veraltet), PHP 8.3 oder **PHP 8.4** (empfohlen)
--   PHP Extensions bcmath, ctype, curl, fileinfo, gd, imagick, json, ldap, mbstring, memcached, mysqli, mysqlnd, pgsql, session, soap, xml, xmlwriter, zip
+-   PHP Extensions:
+    -   Erforderlich: curl, gd, json, ldap, libxml, mbstring, mysqli, pcre, pdo, phar, session, simplexml, sockets, spl, xml, zip, zlib
+    -   Erforderlich ab i-doit 40: dom, fileinfo, filter
+    -   Empfohlen: ctype, iconv (i-doit bringt für beide einen Polyfill mit, die Extensions sind schneller)
+    -   Optional: memcached (Caching), soap (nur für den OTRS-Ticket-Connector), snmp (Kategorie SNMP), pdo_pgsql (nur für das JDisc Add-on)
 
 Wir empfehlen den Einsatz von **Apache Webserver 2.4, PHP 8.4 und MariaDB 10.11**.
 

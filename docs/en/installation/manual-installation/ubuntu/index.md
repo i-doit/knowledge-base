@@ -44,8 +44,10 @@ to install:
 
 ```shell
 sudo apt update
-sudo apt install apache2 mariadb-client mariadb-server memcached unzip sudo moreutils php-bcmath php-cli php-common php-curl php-fpm php-gd php-ldap php-mbstring php-memcached php-mysql php-opcache php-pgsql php-soap php-xml php-zip
+sudo apt install apache2 mariadb-client mariadb-server memcached unzip sudo moreutils php-cli php-common php-curl php-fpm php-gd php-ldap php-mbstring php-memcached php-mysql php-opcache php-xml php-zip
 ```
+
+Optional packages: `php-soap` (only for the OTRS ticket connector) and `php-pgsql` (only for the JDisc add-on). All PHP extensions are listed in the [system requirements](../../system-requirements.md).
 
 ## Configuration
 

@@ -48,8 +48,10 @@ sudo zypper refresh && sudo zypper update
 Nun werden die von i-doit benötigten Pakete installiert. PHP 8.2 ist in den Standard-Repositories von openSUSE Leap 15.6 enthalten — kein zusätzliches Repository nötig:
 
 ```sh
-sudo zypper install apache2 apache2-mod_fcgid mariadb mariadb-client memcached sudo unzip wget moreutils php8 php8-cli php8-fpm php8-fpm-apache php8-bcmath php8-curl php8-dom php8-gd php8-ldap php8-mbstring php8-mysql php8-opcache php8-openssl php8-pdo php8-pgsql php8-soap php8-xmlreader php8-xmlwriter php8-xsl php8-zip php8-zlib
+sudo zypper install apache2 apache2-mod_fcgid mariadb mariadb-client memcached sudo unzip wget moreutils php8 php8-cli php8-fpm php8-fpm-apache php8-ctype php8-curl php8-dom php8-fileinfo php8-gd php8-iconv php8-ldap php8-mbstring php8-mysql php8-opcache php8-openssl php8-pdo php8-phar php8-sockets php8-tokenizer php8-xmlreader php8-zip php8-zlib
 ```
+
+Optionale Pakete: `php8-soap` (nur für den OTRS-Ticket-Connector) und `php8-pgsql` (nur für das JDisc Add-on). Alle PHP Extensions findest du in den [Systemvoraussetzungen](../../systemvoraussetzungen.md).
 
 Damit die notwendigen Dienste beim Booten gestartet werden, ist dieser Befehl erforderlich:
 

@@ -63,12 +63,14 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 RUN docker-php-ext-configure gd --with-jpeg \
     && docker-php-ext-configure ldap --with-libdir=lib/x86_64-linux-gnu/ \
-    && docker-php-ext-install -j$(nproc) bcmath gd pdo pdo_mysql pdo_pgsql ldap soap xml zip mysqli opcache sockets
+    && docker-php-ext-install -j$(nproc) gd pdo pdo_mysql pdo_pgsql ldap xml zip mysqli opcache sockets
 RUN pecl install memcached && docker-php-ext-enable memcached
 RUN a2enmod rewrite headers
 WORKDIR /var/www/html
 ```
 <!-- cSpell:enable -->
+
+`pdo_pgsql` (und `libpq-dev`) brauchst du nur für das JDisc Add-on. Wenn du den OTRS-Ticket-Connector nutzt, ergänze `soap` bei `docker-php-ext-install`.
 
 ## Konfigurationsdateien erstellen
 
