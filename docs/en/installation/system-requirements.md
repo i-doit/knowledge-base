@@ -37,7 +37,6 @@ For Windows, the [general Windows system requirements](https://learn.microsoft.c
 -   PHP 8.2 (deprecated), PHP 8.3, or **PHP 8.4** (recommended)
 -   PHP extensions:
     -   Required: curl, dom, fileinfo, filter, gd, json, ldap, libxml, mbstring, mysqli, openssl, pcre, pdo, phar, session, simplexml, sockets, spl, xml, xmlreader, xmlwriter (QR codes), zip, zlib
-    -   Recommended: ctype, iconv (i-doit ships a polyfill for both, the extensions are faster)
     -   Optional: memcached (caching), soap (only for the OTRS ticket connector), snmp (SNMP category), pdo_pgsql (only for the JDisc add-on)
 
 We recommend using **Apache Web Server 2.4, PHP 8.4, and MariaDB 10.11**.
@@ -435,7 +434,7 @@ A web browser is required on the client to access the i-doit Web GUI. The curren
     | **SLES**               | 15 SP1<br> 15 SP 2<br> SP 3                    |
     | **XAMPP for Windows²** | 2016<br> 2019                                  |
 
-## Versions 1.7 - 1.19
+### Versions 1.7 - 1.19
 
 === "1.19"
 

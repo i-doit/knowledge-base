@@ -37,7 +37,6 @@ Für Windows sind die [generellen Windows Systemvoraussetzungen](https://learn.m
 -   PHP 8.2 (veraltet), PHP 8.3 oder **PHP 8.4** (empfohlen)
 -   PHP Extensions:
     -   Erforderlich: curl, dom, fileinfo, filter, gd, json, ldap, libxml, mbstring, mysqli, openssl, pcre, pdo, phar, session, simplexml, sockets, spl, xml, xmlreader, xmlwriter (QR-Codes), zip, zlib
-    -   Empfohlen: ctype, iconv (i-doit bringt für beide einen Polyfill mit, die Extensions sind schneller)
     -   Optional: memcached (Caching), soap (nur für den OTRS-Ticket-Connector), snmp (Kategorie SNMP), pdo_pgsql (nur für das JDisc Add-on)
 
 Wir empfehlen den Einsatz von **Apache Webserver 2.4, PHP 8.4 und MariaDB 10.11**.
@@ -435,7 +434,7 @@ Auf dem Client wird ein Webbrowser benötigt, um auf die Web GUI von i-doit zugr
     | **SLES**               | 15 SP1<br> 15 SP 2<br> SP 3                    |
     | **XAMPP for Windows²** | 2016<br> 2019                                  |
 
-## Versionen 1.7 - 1.19
+### Versionen 1.7 - 1.19
 
 === "1.19"
 
