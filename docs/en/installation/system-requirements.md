@@ -36,8 +36,8 @@ For Windows, the [general Windows system requirements](https://learn.microsoft.c
 -   MariaDB 10.6, **10.11** (recommended), 11.4, 11.8 or MySQL 5.7 (deprecated), 8.0, **8.4** (recommended)
 -   PHP 8.2 (deprecated), PHP 8.3, or **PHP 8.4** (recommended)
 -   PHP extensions:
-    -   Required: curl, gd, json, ldap, libxml, mbstring, mysqli, pcre, pdo, phar, session, simplexml, sockets, spl, xml, zip, zlib
-    -   Required from i-doit 40 on: dom, fileinfo, filter
+    -   Required: curl, dom, fileinfo, filter, gd, json, ldap, libxml, mbstring, mysqli, openssl, pcre, pdo, phar, session, simplexml, sockets, spl, xml, xmlreader, xmlwriter (QR codes), zip, zlib
+    -   Changes from i-doit 40 on: pdo and phar are no longer required (pdo only for the JDisc add-on), sockets becomes optional (monitoring features)
     -   Recommended: ctype, iconv (i-doit ships a polyfill for both, the extensions are faster)
     -   Optional: memcached (caching), soap (only for the OTRS ticket connector), snmp (SNMP category), pdo_pgsql (only for the JDisc add-on)
 
