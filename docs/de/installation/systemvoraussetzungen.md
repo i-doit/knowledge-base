@@ -37,7 +37,6 @@ Für Windows sind die [generellen Windows Systemvoraussetzungen](https://learn.m
 -   PHP 8.2 (veraltet), PHP 8.3 oder **PHP 8.4** (empfohlen)
 -   PHP Extensions:
     -   Erforderlich: curl, dom, fileinfo, filter, gd, json, ldap, libxml, mbstring, mysqli, openssl, pcre, pdo, phar, session, simplexml, sockets, spl, xml, xmlreader, xmlwriter (QR-Codes), zip, zlib
-    -   Änderungen ab i-doit 40: pdo und phar sind nicht mehr erforderlich (pdo nur noch für das JDisc Add-on), sockets wird optional (Monitoring-Funktionen)
     -   Empfohlen: ctype, iconv (i-doit bringt für beide einen Polyfill mit, die Extensions sind schneller)
     -   Optional: memcached (Caching), soap (nur für den OTRS-Ticket-Connector), snmp (Kategorie SNMP), pdo_pgsql (nur für das JDisc Add-on)
 
