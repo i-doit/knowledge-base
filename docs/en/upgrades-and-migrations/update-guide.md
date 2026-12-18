@@ -832,11 +832,13 @@ session.cookie_lifetime = 0
 mysqli.default_socket = /var/run/mysqld/mysqld.sock
 ```
 
-Debian 12 replaces the PHP 7.4 modules with PHP 8.2 modules only if they were installed with the generic package names such as `php-bcmath`. Make sure that all PHP modules i-doit needs are installed:
+Debian 12 replaces the PHP 7.4 modules with PHP 8.2 modules only if they were installed with the generic package names such as `php-curl`. Make sure that all PHP modules i-doit needs are installed:
 
 ```sh
-sudo apt install libapache2-mod-php php-bcmath php-cli php-common php-curl php-gd php-imagick php-json php-ldap php-mbstring php-memcached php-mysql php-pgsql php-soap php-xml php-zip
+sudo apt install libapache2-mod-php php-cli php-common php-curl php-gd php-ldap php-mbstring php-memcached php-mysql php-xml php-zip
 ```
+
+If you use the OTRS ticket connector or the JDisc add-on, also install `php-soap` or `php-pgsql`. All PHP extensions are listed in the [system requirements](../installation/system-requirements.md).
 
 Enable the changes
 

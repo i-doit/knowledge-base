@@ -59,9 +59,12 @@ sudo subscription-manager repos --enable codeready-builder-for-rhel-10-x86_64-rp
 Installation of additional packages:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip sudo moreutils php php-fpm php-bcmath php-cli php-common php-curl php-gd php-json php-ldap php-mbstring php-mysqlnd php-opcache php-pdo php-pgsql php-process php-soap php-xml php-zip
+sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip sudo moreutils php php-fpm php-cli php-common php-curl php-gd php-ldap php-mbstring php-mysqlnd php-opcache php-pdo php-xml php-zip
 ```
 <!-- cSpell:enable -->
+
+Optional packages: `php-soap` (only for the OTRS ticket connector) and `php-pgsql` (only for the JDisc add-on). All PHP extensions are listed in the [system requirements](../../system-requirements.md).
+
 To ensure that the Apache HTTP Server, MariaDB, PHP-FPM, and memcached are also started at boot, the following commands are required:
 <!-- cSpell:disable -->
 ```sh
