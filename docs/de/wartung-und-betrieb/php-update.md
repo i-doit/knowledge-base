@@ -30,7 +30,7 @@ Am Beispiel eines Wechsels von PHP 8.2 auf PHP 8.3 mit PHP-FPM:
 1. Backup erstellen
 2. Neue Pakete installieren:
     ```shell
-    sudo apt install libapache2-mod-fcgid php8.3-{bcmath,cli,common,curl,fpm,gd,imagick,ldap,mbstring,memcached,mysql,pgsql,soap,xml,zip}
+    sudo apt install libapache2-mod-fcgid php8.3-{cli,common,curl,fpm,gd,ldap,mbstring,memcached,mysql,xml,zip}
     ```
 3. PHP-FPM starten und aktivieren:
     ```shell
@@ -145,8 +145,10 @@ systemctl status php*-fpm
 Installiere die Pakete für die neue Version. Im folgenden Beispiel wird PHP 8.2 durch PHP 8.3 ersetzt — passe die Versionsnummern an deine Situation an.
 
 ```shell
-sudo apt install php8.3-{bcmath,cli,common,curl,fpm,gd,imagick,ldap,mbstring,memcached,mysql,pgsql,soap,xml,zip}
+sudo apt install php8.3-{cli,common,curl,fpm,gd,ldap,mbstring,memcached,mysql,xml,zip}
 ```
+
+Sind für die alte PHP-Version optionale Pakete installiert, zum Beispiel `php8.2-soap` (OTRS-Ticket-Connector) oder `php8.2-pgsql` (JDisc Add-on), installiere sie auch für die neue Version (`php8.3-soap`, `php8.3-pgsql`). Alle PHP Extensions findest du in den [Systemvoraussetzungen](../installation/systemvoraussetzungen.md).
 
 Falls du mod_php statt PHP-FPM verwendest, installiere zusätzlich:
 

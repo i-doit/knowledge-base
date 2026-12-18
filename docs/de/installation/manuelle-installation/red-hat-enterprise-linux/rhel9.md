@@ -53,9 +53,12 @@ sudo dnf module install php:8.3 mariadb:10.11 -y
 Die Installation weiterer Pakete erfolgt danach:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf install httpd boost-program-options memcached unzip php php-{bcmath,curl,gd,json,ldap,mysqli,mysqlnd,odbc,pecl-zip,pgsql,pdo,snmp,soap,zip} -y
+sudo dnf install httpd boost-program-options memcached unzip php php-{cli,common,fpm,gd,ldap,mbstring,mysqlnd,pdo,pecl-zip,xml} -y
 ```
 <!-- cSpell:enable -->
+
+Optionale Pakete: `php-soap` (nur für den OTRS-Ticket-Connector), `php-snmp` (Kategorie SNMP) und `php-pgsql` (nur für das JDisc Add-on). Alle PHP Extensions findest du in den [Systemvoraussetzungen](../../systemvoraussetzungen.md).
+
 !!! info "Für die PHP extension memcached sind weitere Schritte notwendig: <https://access.redhat.com/solutions/7002155>. i-doit funktioniert auch ohne."
 
 Damit der Apache HTTP Server, MariaDB, PHP-FPM und memcached auch beim Booten gestartet werden, sind diese Befehle erforderlich:
