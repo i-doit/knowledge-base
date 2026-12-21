@@ -50,7 +50,9 @@ sudo dnf install epel-release -y
 sudo dnf config-manager --set-enabled crb
 ```
 <!-- cSpell:enable -->
-Rocky Linux 10 liefert PHP 8.3 und MariaDB 10.11 in den Standard-Repositories aus, Module müssen daher nicht aktiviert werden. Die Installation weiterer Pakete:
+Rocky Linux 10 liefert PHP 8.3 und MariaDB 10.11 in den Standard-Repositories aus, Module müssen daher nicht aktiviert werden.
+
+Die Installation weiterer Pakete:
 <!-- cSpell:disable -->
 ```sh
 sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip sudo moreutils php php-fpm php-cli php-common php-curl php-gd php-ldap php-mbstring php-mysqlnd php-opcache php-pdo php-xml php-zip
