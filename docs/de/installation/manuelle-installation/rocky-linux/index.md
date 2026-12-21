@@ -50,12 +50,8 @@ sudo dnf install epel-release -y
 sudo dnf config-manager --set-enabled crb
 ```
 <!-- cSpell:enable -->
-Die PHP- und MariaDB-Module auf die empfohlenen Versionen setzen:
-<!-- cSpell:disable -->
-```sh
-sudo dnf module enable php:8.3 mariadb:10.11 -y
-```
-<!-- cSpell:enable -->
+Rocky Linux 10 liefert PHP 8.3 und MariaDB 10.11 in den Standard-Repositories aus, Module müssen daher nicht aktiviert werden.
+
 Die Installation weiterer Pakete:
 <!-- cSpell:disable -->
 ```sh
@@ -63,7 +59,7 @@ sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip sud
 ```
 <!-- cSpell:enable -->
 
-Optionale Pakete: `php-soap` (nur für den OTRS-Ticket-Connector) und `php-pgsql` (nur für das JDisc Add-on). Alle PHP Extensions findest du in den [Systemvoraussetzungen](../../systemvoraussetzungen.md).
+Optionale Pakete: `php-pecl-memcached` (PHP Extension für memcached, aus dem oben aktivierten EPEL-Repository), `php-soap` (nur für den OTRS-Ticket-Connector) und `php-pgsql` (nur für das JDisc Add-on). Alle PHP Extensions findest du in den [Systemvoraussetzungen](../../systemvoraussetzungen.md).
 
 Damit der Apache HTTP Server, MariaDB, PHP-FPM und memcached auch beim Booten gestartet werden, sind diese Befehle erforderlich:
 <!-- cSpell:disable -->
@@ -84,6 +80,8 @@ sudo firewall-cmd --permanent --add-service=http
 sudo systemctl restart firewalld.service
 ```
 <!-- cSpell:enable -->
+
+!!! note "Diese beiden Befehle sind nur nötig, wenn firewalld aktiv ist (`systemctl is-active firewalld`). Manche Images, zum Beispiel Cloud-Images, enthalten kein firewalld. Dann überspringst du die Befehle oder installierst und startest firewalld vorher mit `sudo dnf install -y firewalld` und `sudo systemctl enable --now firewalld`."
 
 !!! success "Wenn du i-doit via HTTPS nutzen möchtest, musst du eine entsprechende VirtualHost-Konfiguration für Port 443 erstellen. [Dies wird hier nicht beschrieben.](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/deploying_web_servers_and_reverse_proxies/setting-up-the-apache-http-web-server#configuring-tls-encryption-on-an-apache-http-server)"
 

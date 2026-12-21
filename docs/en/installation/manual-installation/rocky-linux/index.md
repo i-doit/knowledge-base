@@ -48,12 +48,8 @@ sudo dnf install epel-release -y
 sudo dnf config-manager --set-enabled crb
 ```
 <!-- cSpell:enable -->
-Set the PHP and MariaDB modules to the recommended versions:
-<!-- cSpell:disable -->
-```sh
-sudo dnf module enable php:8.3 mariadb:10.11 -y
-```
-<!-- cSpell:enable -->
+Rocky Linux 10 ships PHP 8.3 and MariaDB 10.11 in its standard repositories, so no module streams need to be enabled.
+
 Installation of additional packages:
 <!-- cSpell:disable -->
 ```sh
@@ -61,7 +57,7 @@ sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip sud
 ```
 <!-- cSpell:enable -->
 
-Optional packages: `php-soap` (only for the OTRS ticket connector) and `php-pgsql` (only for the JDisc add-on). All PHP extensions are listed in the [system requirements](../../system-requirements.md).
+Optional packages: `php-pecl-memcached` (PHP extension for memcached, from the EPEL repository enabled above), `php-soap` (only for the OTRS ticket connector) and `php-pgsql` (only for the JDisc add-on). All PHP extensions are listed in the [system requirements](../../system-requirements.md).
 
 To ensure that the Apache HTTP Server, MariaDB, PHP-FPM, and memcached are also started at boot, the following commands are required:
 <!-- cSpell:disable -->
@@ -82,6 +78,8 @@ sudo firewall-cmd --permanent --add-service=http
 sudo systemctl restart firewalld.service
 ```
 <!-- cSpell:enable -->
+
+!!! note "These two commands are only needed if firewalld is active (`systemctl is-active firewalld`). Some images, for example cloud images, do not include firewalld. In that case skip the commands, or install and start firewalld first with `sudo dnf install -y firewalld` and `sudo systemctl enable --now firewalld`."
 
 !!! success "If you want to use i-doit via HTTPS, you need to create a corresponding VirtualHost configuration for port 443. [This is not covered here.](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/deploying_web_servers_and_reverse_proxies/setting-up-the-apache-http-web-server#configuring-tls-encryption-on-an-apache-http-server)"
 
