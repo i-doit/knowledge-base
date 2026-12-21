@@ -832,11 +832,13 @@ session.cookie_lifetime = 0
 mysqli.default_socket = /var/run/mysqld/mysqld.sock
 ```
 
-Debian 12 ersetzt die PHP-7.4-Module nur dann durch PHP-8.2-Module, wenn sie mit den allgemeinen Paketnamen wie `php-bcmath` installiert wurden. Stelle sicher, dass alle PHP-Module installiert sind, die i-doit braucht:
+Debian 12 ersetzt die PHP-7.4-Module nur dann durch PHP-8.2-Module, wenn sie mit den allgemeinen Paketnamen wie `php-curl` installiert wurden. Stelle sicher, dass alle PHP-Module installiert sind, die i-doit braucht:
 
 ```sh
-sudo apt install libapache2-mod-php php-bcmath php-cli php-common php-curl php-gd php-imagick php-json php-ldap php-mbstring php-memcached php-mysql php-pgsql php-soap php-xml php-zip
+sudo apt install libapache2-mod-php php-cli php-common php-curl php-gd php-ldap php-mbstring php-memcached php-mysql php-xml php-zip
 ```
+
+Nutzt du den OTRS-Ticket-Connector oder das JDisc Add-on, installiere zusätzlich `php-soap` bzw. `php-pgsql`. Alle PHP Extensions findest du in den [Systemvoraussetzungen](../installation/systemvoraussetzungen.md).
 
 Änderungen aktivieren
 

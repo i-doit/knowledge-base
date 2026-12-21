@@ -53,9 +53,12 @@ sudo dnf module install php:8.3 mariadb:10.11 -y
 The installation of additional packages follows:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf install httpd boost-program-options memcached unzip php php-{bcmath,curl,gd,json,ldap,mysqli,mysqlnd,odbc,pecl-zip,pgsql,pdo,snmp,soap,zip} -y
+sudo dnf install httpd boost-program-options memcached unzip php php-{cli,common,fpm,gd,ldap,mbstring,mysqlnd,pdo,pecl-zip,xml} -y
 ```
 <!-- cSpell:enable -->
+
+Optional packages: `php-soap` (only for the OTRS ticket connector), `php-snmp` (SNMP category) and `php-pgsql` (only for the JDisc add-on). All PHP extensions are listed in the [system requirements](../../system-requirements.md).
+
 !!! info "Additional steps are required for the PHP memcached extension: <https://access.redhat.com/solutions/7002155>. i-doit also works without it."
 
 To ensure that the Apache HTTP Server, MariaDB, PHP-FPM, and memcached are also started at boot, the following commands are required:

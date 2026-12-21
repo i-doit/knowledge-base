@@ -61,9 +61,12 @@ sudo subscription-manager repos --enable codeready-builder-for-rhel-10-x86_64-rp
 Die Installation weiterer Pakete:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip sudo moreutils php php-fpm php-bcmath php-cli php-common php-curl php-gd php-json php-ldap php-mbstring php-mysqlnd php-opcache php-pdo php-pgsql php-process php-soap php-xml php-zip
+sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip sudo moreutils php php-fpm php-cli php-common php-curl php-gd php-ldap php-mbstring php-mysqlnd php-opcache php-pdo php-xml php-zip
 ```
 <!-- cSpell:enable -->
+
+Optionale Pakete: `php-soap` (nur für den OTRS-Ticket-Connector) und `php-pgsql` (nur für das JDisc Add-on). Alle PHP Extensions findest du in den [Systemvoraussetzungen](../../systemvoraussetzungen.md).
+
 Damit der Apache HTTP Server, MariaDB, PHP-FPM und memcached auch beim Booten gestartet werden, sind diese Befehle erforderlich:
 <!-- cSpell:disable -->
 ```sh

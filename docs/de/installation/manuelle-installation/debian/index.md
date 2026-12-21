@@ -46,8 +46,10 @@ zu installieren:
 
 ```shell
 apt update
-apt install apache2 php8.4-fpm mariadb-client mariadb-server memcached unzip sudo moreutils php php-{bcmath,cli,common,curl,gd,imagick,json,ldap,mbstring,memcached,mysql,pgsql,soap,xml,zip}
+apt install apache2 php8.4-fpm mariadb-client mariadb-server memcached unzip sudo moreutils php php-{cli,common,curl,gd,ldap,mbstring,memcached,mysql,xml,zip}
 ```
+
+Optionale Pakete: `php-soap` (nur für den OTRS-Ticket-Connector) und `php-pgsql` (nur für das JDisc Add-on). Alle PHP Extensions findest du in den [Systemvoraussetzungen](../../systemvoraussetzungen.md).
 
 ## Konfiguration
 
