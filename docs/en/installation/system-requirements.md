@@ -31,7 +31,7 @@ For Windows, the [general Windows system requirements](https://learn.microsoft.c
 
 ### LAMP / WAMP Stack
 
--   GNU/Linux in the 64-bit variant (amd64) or Windows Server 2022 in the 64-bit variant (amd64)
+-   GNU/Linux in the 64-bit variant (amd64) or Windows Server in the 64-bit variant (amd64)
 -   Apache web server **2.4**
 -   MariaDB 10.6, **10.11** (recommended), 11.4, 11.8 or MySQL 5.7 (deprecated), 8.0, **8.4** (recommended)
 -   PHP 8.2 (deprecated), PHP 8.3, or **PHP 8.4** (recommended)

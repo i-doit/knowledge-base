@@ -1,280 +1,332 @@
+---
+title: Cronjobs einrichten
+description: Wiederkehrende Aufgaben in i-doit mit cron und der i-doit console automatisieren
+icon:
+status:
+lang: de
+---
+
 # Cronjobs einrichten
 
-Viele Aufgaben können in i-doit durch das CLI Tool [Controller](../automatisierung-und-integration/cli/index.md) automatisiert werden. Dies machen wir uns zu Nutze, um die IT-Dokumentation regelmäßig zu warten.
+Viele Aufgaben in i-doit lassen sich über die [i-doit console](../automatisierung-und-integration/cli/index.md) automatisieren, vom Neuaufbau des Suchindex über die LDAP-Synchronisation bis zum JDisc-Import. Damit das zuverlässig und ohne Handarbeit passiert, richtest du Cronjobs ein.
 
-!!! info "Einrichten ja oder nein?"
+!!! info "Empfehlung"
+    Die Einrichtung von Cronjobs ist optional, aber **dringend empfohlen**, am besten direkt nach der [Installation](../installation/index.md). Ohne Cronjobs werden keine Benachrichtigungen verschickt, der Suchindex veraltet und unfertige Objekte sammeln sich an.
 
-    Die Einrichtung von Cronjobs ist optional, doch es gibt eine klare Empfehlung, diese auf jeden Fall einzurichten - bestenfalls direkt nach der [Installation](../installation/index.md).
+## Wie funktioniert cron?
 
-Aufruf vom Controller vereinfachen
-----------------------------------
+Cron ist der Standard-Zeitplaner unter Linux. Du legst fest, **wann** ein Befehl ausgeführt werden soll, und cron sorgt dafür, dass es passiert. Jede Zeile in der Crontab besteht aus fünf Zeitfeldern, gefolgt vom Befehl:
 
-Um den Controller simpel aufzurufen, eignet sich ein einfaches Bash-Skript:
+```
+┌───────────── Minute (0-59)
+│ ┌───────────── Stunde (0-23)
+│ │ ┌───────────── Tag des Monats (1-31)
+│ │ │ ┌───────────── Monat (1-12)
+│ │ │ │ ┌───────────── Wochentag (0-7, 0 und 7 = Sonntag)
+│ │ │ │ │
+* * * * *  Befehl
+```
 
-    sudo nano /usr/local/bin/idoit
+**Häufige Muster:**
 
-Das Script bekommt folgenden Inhalt, der an die eigene Installation angepasst werden muss:
+| Cron-Ausdruck | Bedeutung |
+|---------------|-----------|
+| `0 5 * * *` | Täglich um 05:00 Uhr |
+| `*/15 * * * *` | Alle 15 Minuten |
+| `0 */2 * * *` | Alle 2 Stunden (zur vollen Stunde) |
+| `30 2 * * 1` | Jeden Montag um 02:30 Uhr |
+| `0 3 1 * *` | Am 1. jedes Monats um 03:00 Uhr |
+| `0 1 * * 1-5` | Montag bis Freitag um 01:00 Uhr |
 
-    #!/bin/bash
+!!! tip "Tipp"
+    Mit [crontab.guru](https://crontab.guru/) kannst du Cron-Ausdrücke testen, bevor du sie einsetzt.
 
-    ##
-    ## i-doit console
-    ##
+Neben cron eignen sich unter Linux auch [anacron](https://de.wikipedia.org/wiki/Cron) oder [systemd.timer](https://www.freedesktop.org/software/systemd/man/systemd.timer.html), um Befehle regelmäßig auszuführen.
 
-    ##
-    ## Copyright (C) 2017-18 i-doit GmbH, <https://i-doit.com/>
-    ##
-    ## This program is free software: you can redistribute it and/or modify
-    ## it under the terms of the GNU Affero General Public License as published by
-    ## the Free Software Foundation, either version 3 of the License, or
-    ## (at your option) any later version.
-    ##
-    ## This program is distributed in the hope that it will be useful,
-    ## but WITHOUT ANY WARRANTY; without even the implied warranty of
-    ## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-    ## GNU Affero General Public License for more details.
-    ##
-    ## You should have received a copy of the GNU Affero General Public License
-    ## along with this program. If not, see <http://www.gnu.org/licenses/>.
-    ##
+## Die i-doit console
 
-    set -euo pipefail
+Alle automatisierbaren Aufgaben laufen über die `console.php` im Installationsverzeichnis von i-doit. Der Grundaufruf sieht so aus:
 
-    ##
-    ## Configuration
-    ##
+```bash
+sudo -u www-data php /var/www/html/console.php COMMAND \
+    --user admin --password admin --tenantId 1
+```
 
-    INSTANCE_PATH="/var/www/html/"
-    APACHE_USER="www-data"
-    ARGS="$*"
+- `sudo -u www-data`: Ausführung als Webserver-User (wichtig für die Dateirechte)
+- `/var/www/html/`: Pfad zu deiner i-doit-Installation (bitte anpassen!)
+- `--user` / `--password`: ein i-doit-Benutzer mit ausreichenden Rechten
+- `--tenantId 1`: die ID des Mandanten (bei nur einem Mandanten immer `1`)
 
-    ##--------------------------------------------------------------------------------------------------
+!!! tip "Konfigurationsdateien statt langer Befehlszeilen"
+    Statt bei jedem Aufruf alle Parameter auf die Befehlszeile zu schreiben, kannst du sie in einer `.ini`-Datei ablegen und mit `--config` oder `-c` angeben. Das ist sicherer (kein Passwort in der Shell-History) und übersichtlicher, gerade bei umfangreichen Befehlen wie `ldap-sync` oder `import-jdisc` mit vielen Parametern.
 
-    function execute {
-        local prefix=""
-        local console="php console.php $ARGS"
+    ```bash
+    php console.php search-index -c /var/www/html/search-index.ini
+    ```
 
-        test "$(whoami)" != "$APACHE_USER" && prefix="sudo -u $APACHE_USER "
+    Eine ausführliche Anleitung mit Beispielen für die einzelnen Befehle findest du unter [Konfigurationsdateien für die i-doit console](../automatisierung-und-integration/cli/configuration-files.md#beispiel-fur-den-befehl-search-index).
 
-        eval "${prefix}${console}" || abort "i-doit console exited with non-zero status"
-    }
+Eine vollständige Liste aller Befehle findest du unter [Befehle und Optionen](../automatisierung-und-integration/cli/befehle-und-optionen.md).
 
-    function setup {
-        cd "$INSTANCE_PATH" || abort "No i-doit instance found under '${INSTANCE_PATH}'"
-    }
+## Crontab bearbeiten
 
-    function finish {
-        exit 0
-    }
+Öffne die Crontab des Webserver-Users:
 
-    function abort {
-        echo -e "$1"  1>&2
-        echo "Operation failed. Please check what is wrong and try again." 1>&2
-        exit 1
-    }
+```bash
+sudo crontab -e -u www-data
+```
 
-    function log {
-        echo -e "$1"
-    }
+Trage hier die gewünschten Jobs ein. Nach dem Speichern sind sie sofort aktiv, ein Neustart ist nicht nötig.
 
-    ##--------------------------------------------------------------------------------------------------
+## Empfohlene Cronjobs
 
-    if [[ "${BASH_SOURCE[0]}" = "$0" ]]; then
-        setup && execute && finish
-    fi
+### Essentielle Jobs (täglich)
 
-Das Script wird anschließend ausführbar gemacht:
+Diese Jobs solltest du in jeder i-doit-Installation einrichten:
 
-    sudo chmod +x /usr/local/bin/idoit
+```bash
+## i-doit Cronjobs
+## Pfad anpassen: /var/www/html/ = dein i-doit-Installationsverzeichnis
+
+# Suchindex neu aufbauen: damit die Suche aktuelle Ergebnisse liefert
+5 1 * * *   php /var/www/html/console.php search-index --user admin --password admin --tenantId 1 > /dev/null 2>&1
+
+# Benachrichtigungen versenden: z. B. auslaufende Verträge, Zertifikate
+10 1 * * *  php /var/www/html/console.php notifications-send --user admin --password admin --tenantId 1 > /dev/null 2>&1
+
+# Logbuch archivieren: ältere Einträge auslagern
+15 1 * * *  php /var/www/html/console.php logbook:archive --user admin --password admin --tenantId 1 > /dev/null 2>&1
+
+# Rechte-Cache bereinigen: verwaiste Einträge entfernen
+20 1 * * *  php /var/www/html/console.php auth-cleanup --user admin --password admin --tenantId 1 > /dev/null 2>&1
+
+# Unfertige Objekte löschen: Objekte mit dem Status "unfertig" entfernen
+25 1 * * *  php /var/www/html/console.php system-objectcleanup --objectStatus 1 --user admin --password admin --tenantId 1 > /dev/null 2>&1
+
+# Caches leeren
+30 1 * * *  rm -rf /var/www/html/temp/* > /dev/null 2>&1
+```
+
+!!! tip "Keine Passwörter in der Crontab"
+    Statt `--user` und `--password` in jeder Zeile zu wiederholen, legst du die Zugangsdaten in einer [Konfigurationsdatei](../automatisierung-und-integration/cli/configuration-files.md#beispiel-fur-den-befehl-search-index) ab und gibst sie mit `-c` an.
+
+!!! warning "Auf das Zeitfenster achten"
+    Führe die Jobs **nachts** aus, wenn niemand arbeitet. Während der Ausführung sollte kein anderer Zugriff auf i-doit stattfinden, weder über die Web GUI noch durch zusätzliche Scripte oder von externen Applikationen über die API. Die Jobs sollten mindestens einmal pro Tag laufen.
+
+### LDAP-Synchronisation
+
+Wenn du Benutzer aus einem [LDAP-Verzeichnis](../benutzerauthentifizierung-und-verwaltung/ldap-verzeichnis/index.md) synchronisierst:
+
+```bash
+# LDAP-Sync: Benutzer und Gruppen alle 2 Stunden aus dem AD synchronisieren
+0 */2 * * *  php /var/www/html/console.php ldap-sync --ldapServerId 1 --user admin --password admin --tenantId 1 > /var/www/html/log/ldap-sync.log 2>&1
+```
+
+- `--ldapServerId 1`: die ID deines LDAP-Servers (zu finden unter Verwaltung > LDAP)
+- Das Log landet in `/var/www/html/log/ldap-sync.log` und hilft bei der Fehlersuche.
+
+Der LDAP-Sync hat viele Parameter (Filter, Mapping, Gruppen). Statt sie alle in die Crontab zu schreiben, nutzt du eine [Konfigurationsdatei](../automatisierung-und-integration/cli/configuration-files.md#beispiel-fur-den-befehl-ldap-sync), dort findest du ein vollständiges Beispiel mit Attribut-Mapping und allen Optionen.
+
+### JDisc-Import
+
+Wenn du [JDisc Discovery](../daten-konsolidieren/jdisc/index.md) für die automatische Inventarisierung nutzt:
+
+```bash
+# JDisc-Import: Netzwerkscan täglich um 04:00 Uhr importieren
+0 4 * * *  php /var/www/html/console.php import-jdisc --profile 1 --group 2 --mode 4 --user admin --password admin --tenantId 1 > /var/www/html/log/jdisc-import.log 2>&1
+```
+
+- `--profile 1`: die ID des JDisc-Profils (zu finden unter Verwaltung > Import > JDisc)
+- `--group 2`: die JDisc-Servergruppe
+- `--mode 4`: der Import-Modus (4 = Aktualisieren und Erstellen)
+
+### CSV-Import
+
+Für wiederkehrende [CSV-Importe](../daten-konsolidieren/csv-datenimport/index.md):
+
+```bash
+# CSV-Import: neue Assets jeden Montag um 03:00 Uhr importieren
+0 3 * * 1  php /var/www/html/console.php import-csv --importFile /data/import/assets.csv --importProfileId 1 --user admin --password admin --tenantId 1 > /var/www/html/log/csv-import.log 2>&1
+```
+
+### Report-Export
+
+```bash
+# Report "Auslaufende Verträge" jeden Freitag um 08:00 Uhr exportieren
+0 8 * * 5  php /var/www/html/console.php report-export --reportId 42 --exportPath /var/www/html/exports/ --user admin --password admin --tenantId 1 > /dev/null 2>&1
+```
+
+## Alle Jobs in einem Script bündeln
+
+Statt jeden Befehl einzeln in die Crontab zu schreiben, kannst du alle essentiellen Jobs in einem Bash-Script bündeln, das du sowohl manuell als auch automatisiert aufrufen kannst. Das erleichtert die Pflege.
+
+### Script: idoit-jobs
+
+Lege das Script an:
+
+```bash
+sudo nano /usr/local/bin/idoit-jobs
+```
+
+Inhalt:
+
+```bash
+#!/bin/bash
+set -euo pipefail
+
+## Konfiguration: an deine Installation anpassen
+INSTALL_PATH="/var/www/html"
+CONSOLE="php ${INSTALL_PATH}/console.php"
+USER="admin"
+PASS="admin"
+TENANT="1"
+AUTH="--user $USER --password $PASS --tenantId $TENANT"
+
+## Jobs ausführen
+echo "$(date): Starting i-doit jobs..."
+
+$CONSOLE logbook:archive $AUTH
+$CONSOLE auth-cleanup $AUTH
+$CONSOLE system-objectcleanup --objectStatus 1 $AUTH
+$CONSOLE search-index $AUTH
+$CONSOLE notifications-send $AUTH
+
+# Caches leeren
+rm -rf ${INSTALL_PATH}/temp/*
+
+# Nicht mehr benötigte Update-Pakete löschen
+rm -rf ${INSTALL_PATH}/updates/versions/*
+
+echo "$(date): Jobs completed."
+```
+
+Mach es ausführbar:
+
+```bash
+sudo chmod +x /usr/local/bin/idoit-jobs
+```
+
+Wird das Script ausgeführt, werden folgende Arbeiten erledigt:
+
+*   Ältere [Logbuch](../grundlagen/logbuch.md)-Einträge werden archiviert.
+*   Der Cache für [Benutzerrechte](../effizientes-dokumentieren/rechteverwaltung/index.md) wird bereinigt.
+*   ["Unfertige" Objekte](../grundlagen/lebens-und-dokumentationszyklus.md) werden unwiderruflich gelöscht.
+*   Der [Suchindex](../effizientes-dokumentieren/suche.md) wird neu aufgebaut.
+*   [Benachrichtigungen](../auswertungen/benachrichtigungen.md) werden per E-Mail versendet.
+*   Datei-Caches im **temp/**-Verzeichnis werden geleert.
+*   Nicht mehr benötigte [Update-Pakete](update-einspielen.md) werden gelöscht.
+
+Für den automatischen Aufruf legst du eine eigene Datei für cron an:
+
+```bash
+sudo nano /etc/cron.d/i-doit
+```
+
+Diese Datei befüllst du mit folgendem Inhalt:
+
+```bash
+## i-doit cron jobs
+5 1 * * *   www-data    /usr/local/bin/idoit-jobs > /var/www/html/log/cronjobs.log 2>&1
+```
+
+Jeden Tag um 1:05 Uhr wird mit den Rechten des Apache-Users **www-data** das Script **idoit-jobs** ausgeführt. Anders als in der Crontab eines Users steht in `/etc/cron.d/` vor dem Befehl der Name des Users, unter dem er läuft.
+
+### Script: idoit (Console-Wrapper)
+
+Wenn du die console.php häufig von Hand aufrufst, hilft ein Wrapper-Script:
+
+```bash
+sudo nano /usr/local/bin/idoit
+```
+
+Inhalt:
+
+```bash
+#!/bin/bash
+set -euo pipefail
+
+INSTALL_PATH="/var/www/html"
+APACHE_USER="www-data"
+
+if [ "$(whoami)" != "$APACHE_USER" ]; then
+    sudo -u "$APACHE_USER" php "${INSTALL_PATH}/console.php" "$@"
+else
+    php "${INSTALL_PATH}/console.php" "$@"
+fi
+```
+
+```bash
+sudo chmod +x /usr/local/bin/idoit
+```
 
 !!! attention "sudo"
 
     Das Script erlangt automatisch die richtigen Rechte durch den Einsatz von **sudo**.
 
-    Dem derzeit angemeldeten User muss daher das Ausführen von **sudo** erlaubt sein. Unter Debian GNU/Linux 9 wird der User der Gruppe **sudo** zugewiesen. Dazu sind **root**\-Rechte erforderlich:
+    Dem angemeldeten User muss daher das Ausführen von **sudo** erlaubt sein. Unter Debian GNU/Linux wird der User dazu der Gruppe **sudo** zugewiesen. Dafür sind **root**-Rechte erforderlich:
 
-        usermod -aG sudo "$(whoami)"
+    ```bash
+    usermod -aG sudo "$(whoami)"
+    ```
 
     Unter [SLES](../installation/manuelle-installation/suse/index.md) ist die Option **Defaults targetpw** gesetzt, die diesen Mechanismus verhindert. Daher muss diese Option in der Datei **/etc/sudoers** auskommentiert werden.
 
-Ab dann kann es von jedem User verwendet werden:
+Danach rufst du die console so auf:
 
-    idoit COMMAND [OPTIONEN]
+```bash
+idoit search-index --user admin --password admin --tenantId 1
+```
 
-Essentielle Jobs anlegen
-------------------------
+## Fehlerbehandlung
 
-Im nächsten Schritt legen wir ein weiteres Script an, das wir sowohl manuell als auch automatisiert aufrufen können:
+### Nur Fehler per E-Mail
 
-    sudo nano /usr/local/bin/idoit-jobs
+Richte ein SMTP-Relay ein (z. B. mit [msmtp](https://marlam.de/msmtp/) oder [sSMTP](https://wiki.debian.org/sSMTP)), dann melden Cronjobs Fehler automatisch per E-Mail. Das Script **idoit-jobs** produziert allerdings eine Menge Ausgaben auf der Shell. Mit dem Tool **chronic** aus dem Paket [**moreutils**](https://joeyh.name/code/moreutils/) werden nur Fehler gemeldet, erfolgreiche Läufe bleiben still:
 
-Dieses Script bekommt folgenden Inhalt:
+```bash
+sudo apt install moreutils
+```
 
-    #!/bin/bash
+In `/etc/cron.d/i-doit` sieht das so aus:
 
-    ##
-    ## i-doit jobs
-    ##
+```bash
+## i-doit cron jobs
 
-    ##
-    ## Copyright (C) 2017-18 i-doit GmbH, <https://i-doit.com/>
-    ##
-    ## This program is free software: you can redistribute it and/or modify
-    ## it under the terms of the GNU Affero General Public License as published by
-    ## the Free Software Foundation, either version 3 of the License, or
-    ## (at your option) any later version.
-    ##
-    ## This program is distributed in the hope that it will be useful,
-    ## but WITHOUT ANY WARRANTY; without even the implied warranty of
-    ## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-    ## GNU Affero General Public License for more details.
-    ##
-    ## You should have received a copy of the GNU Affero General Public License
-    ## along with this program. If not, see <http://www.gnu.org/licenses/>.
-    ##
+MAILTO="sysadmin@i-doit.example.net"
 
-    set -euo pipefail
-    IFS=$'\n\t'
-
-    ##
-    ## Configuration
-    ##
-
-    CONSOLE_BIN="/usr/local/bin/idoit"
-    INSTANCE_PATH="/var/www/html/"
-    APACHE_USER="www-data"
-    IDOIT_USERNAME="admin"
-    IDOIT_PASSWORD="admin"
-    TENANT_ID="1"
-
-    ##--------------------------------------------------------------------------------------------------
-
-    function execute {
-        local prefix=""
-        local suffix="--user $IDOIT_USERNAME --password $IDOIT_PASSWORD --tenantId $TENANT_ID"
-
-        test "$(whoami)" != "$APACHE_USER" && prefix="sudo -u $APACHE_USER "
-
-        log "Archive i-doit logbook"
-        eval "${prefix}${CONSOLE_BIN} logbook:archive $suffix" || \
-            abort "Command 'logbook:archive' failed"
-        log ""
-
-        log "Cleanup i-doit rights"
-        eval "${prefix}${CONSOLE_BIN} auth-cleanup $suffix" || \
-            abort "Command 'auth-cleanup' failed"
-        log ""
-
-        log "Purge unfinished objects"
-        eval "${prefix}${CONSOLE_BIN} system-objectcleanup --objectStatus 1 $suffix" || \
-            abort "Command 'system-objectcleanup' failed"
-        log ""
-
-        log "Re-create search index"
-        eval "${prefix}${CONSOLE_BIN} search-index $suffix" || \
-            abort "Command 'search-index' failed"
-
-        log "Send notifications"
-        eval "${prefix}${CONSOLE_BIN} notifications-send $suffix" || \
-            abort "Command 'notifications-send' failed"
-
-        log "Clear caches"
-        eval "${prefix}rm -rf ${INSTANCE_PATH}/temp/*" || \
-            abort "Unable to clear caches"
-
-        log "Clear updates"
-        eval "${prefix}rm -rf ${INSTANCE_PATH}/updates/versions/*" || \
-            abort "Unable to clear updates"
-    }
-
-    function setup {
-        test -x "$CONSOLE_BIN" || \
-            abort "Script '${CONSOLE_BIN}' not found"
-
-        test -d "$INSTANCE_PATH" || \
-            abort "No i-doit instance found under '${INSTANCE_PATH}'"
-    }
-
-    function log {
-        echo -e "$1"
-    }
-
-    function finish {
-        log "Done. Have fun :-)"
-        exit 0
-    }
-
-    function abort {
-        echo -e "$1"  1>&2
-        echo "Operation failed. Please check what is wrong and try again." 1>&2
-        exit 1
-    }
-
-    ##--------------------------------------------------------------------------------------------------
-
-    if [[ "${BASH_SOURCE[0]}" = "$0" ]]; then
-        setup && execute && finish
-    fi
-
-Das Script wird anschließend ausführbar gemacht:
-
-    sudo chmod +x /usr/local/bin/idoit-jobs
-
-Ab dann kann es von jedem User verwendet werden:
-
-    idoit-jobs
-
-Wird das Script ausgeführt werden folgende Arbeiten erledigt:
-
-*   Datei-Caches im **temp/**\-Verzeichnis werden geleert.
-*   Nicht mehr benötigte [Update-Pakete](update-einspielen.md) werden gelöscht.
-*   Ältere [Logbuch](../grundlagen/logbuch.md)\-Einträge werden archiviert.
-*   Der Cache für [Benutzerrechte](../effizientes-dokumentieren/rechteverwaltung/index.md) wird neu aufgebaut.
-*   ["Unfertige" Objekte](../grundlagen/lebens-und-dokumentationszyklus.md) werden unwiderruflich gelöscht.
-*   Der [Suchindex](../effizientes-dokumentieren/suche.md) wird neu aufgebaut.
-*   [Benachrichtigungen](../auswertungen/benachrichtigungen.md) werden per E-Mail versendet.
-
-Aufruf der Jobs automatisieren
-------------------------------
-
-### Wann und wie oft?
-
-Es empfiehlt sich, die oben genannten Jobs mindestens einmal pro Tag auszuführen. Es sollte sichergestellt sein, dass während der Ausführung keine weiteren Interaktionen in i-doit geschehen, sprich weder über die Web GUI, durch zusätzliche Scripte oder von externen Applikationen über die API. Daher werden die Jobs meist nachts ausgeführt.
-
-### GNU/Linux
-
-Unter Linux können Befehle automatisiert in regelmäßigen Abständen ausgeführt werden. Hierzu bieten sich [cron, anacron, crontab](https://de.wikipedia.org/wiki/Cron) oder [systemd.timer](https://www.freedesktop.org/software/systemd/man/systemd.timer.html) an.
-
-### Windows
-
-Die in diesem Artikel genannten Scripte funktionieren nicht ohne weiteres unter Windows und sollten durch äquivalente Scripte ersetzt werden. Für die Automatisierung eignen sich Windows Tasks.
-
-### Probleme abfangen
-
-Damit ggf. Fehler abgefangen und an den zuständigen Systemadministrator gemeldet werden, kann man das Betriebssystem so konfigurieren, dass E-Mails verschickt werden. Ein simpler Mailer ist [**sSMTP**](https://wiki.debian.org/sSMTP). Das Script **idoit-jobs** produziert allerdings eine Menge Ausgaben auf der Shell. Damit nur Fehler gemeldet werden, kann man das Tool **chronic** einsetzen, das sich unter vielen Betriebssystemen nachinstallieren lässt. Meist ist es im Distributionspaket [**moreutils**](https://joeyh.name/code/moreutils/) enthalten.
+5 1 * * *   www-data    test -x /usr/local/bin/idoit-jobs && /usr/bin/chronic /usr/local/bin/idoit-jobs
+```
 
 !!! attention "chronic unter SLES"
 
-    Das Paket **moreutils** und somit das Tool **chronic** sind kein Bestandteil von [SLES](../installation/manuelle-installation/suse/index.md). Daher muss **chronic** manuell von der Website heruntergeladen werden:
+    Das Paket **moreutils** und somit das Tool **chronic** sind kein Bestandteil von [SLES](../installation/manuelle-installation/suse/index.md). Daher muss **chronic** manuell aus dem Git-Repository geholt werden:
 
-        wget https://git.joeyh.name/index.cgi/moreutils.git/plain/chronic
-        chmod +x chronic
-        sudo mv chronic /usr/bin/
+        git clone https://git.joeyh.name/git/moreutils.git
+        sudo install -m 755 moreutils/chronic /usr/bin/chronic
         wget -O - https://cpanmin.us | perl - --sudo App::cpanminus
         sudo cpanm --notest --install IPC::Run
 
-### Beispiel für Cron
+### Log-Dateien prüfen
 
-Für Cron legen wir eine neue Datei an:
+Schlägt ein Job fehl, schau in die Logs:
 
-    sudo nano /etc/cron.d/i-doit
+```bash
+# Cronjob-Log
+cat /var/www/html/log/cronjobs.log
 
-Diese Datei befüllen wir mit folgendem Inhalt:
+# i-doit-Systemlog
+tail -50 /var/www/html/log/system_*.log
 
-    ## i-doit cron jobs
+# PHP-Fehlerlog
+tail -50 /var/log/php/error.log
+```
 
-    MAILTO="sysadmin@i-doit.example.net"
+## Windows
 
-    5 5 * * *   www-data    test -x /usr/local/bin/idoit-jobs && /usr/bin/chronic /usr/local/bin/idoit-jobs
+Die hier beschriebenen Bash-Scripte funktionieren unter Windows nicht. Lege gleichwertige Batch- oder PowerShell-Scripte an und nutze für die Automatisierung die Windows-Aufgabenplanung. Die Befehle der `console.php` bleiben gleich, nur der Aufruf unterscheidet sich:
 
-Jeden Tag um 5:05 Uhr wird mit den Rechten des Apache Users **www-data** das Script **idoit-jobs** ausgeführt. Damit nur Fehler per Mail gesendet werden, kommt **chronic** zum Einsatz. Fehler werden per Mail versendet.
+```powershell
+php C:\i-doit\console.php search-index --user admin --password admin --tenantId 1
+```
+
+Siehe auch [Automatisierung und Cronjobs unter Windows](../automatisierung-und-integration/automatisierung-und-cronjobs.md).

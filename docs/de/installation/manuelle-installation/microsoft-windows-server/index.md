@@ -30,7 +30,7 @@ Nach einem Klick auf **Installieren** werden im Hintergrund alle benötigten Ele
 Es werden installiert:
 
 -   **Apache 2.4**
--   **PHP 8.2**
+-   **PHP 8.4**
 -   **MariaDB 10.6**
 -   **i-doit**
 

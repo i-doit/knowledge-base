@@ -13,7 +13,7 @@ lang: en
 >
 > The system requirements have changed. i-doit now requires at least MySQL 5.6 or MariaDB 10 as the database platform. Please update your database platform before performing the i-doit update.
 >
-> Instructions and notes on updating the database system can be found in our Knowledge Base at: [Upgrade to MySQL 5.6 and MariaDB 10.0](../../upgrades-and-migrations/upgrade-zu-mysql-5.6-oder-mariadb-10.0.md)
+> Instructions and notes on updating the database system can be found in our Knowledge Base at: [Upgrade to MySQL 5.6 and MariaDB 10.0](../../_archiv/upgrade-zu-mysql-5.6-oder-mariadb-10.0.md)
 >
 > If you have any questions or problems, please do not hesitate to contact our support at [support@i-doit.com](mailto:support@i-doit.com). We are happy to help.
 >
