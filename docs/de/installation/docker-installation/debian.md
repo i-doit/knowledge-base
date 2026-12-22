@@ -201,10 +201,10 @@ services:
 
 !!! warning "Das Datenbankpasswort `idoit_secure_password` sollte durch ein sicheres, individuelles Passwort ersetzt werden."
 
-Nach der Installation muss Memcached in i-doit unter **Verwaltung → Systemeinstellungen → Memcache** aktiviert werden:
+Nach der Installation verweist du i-doit auf den Memcached-Container. Ein eigenes Formular gibt es dafür nicht: Lege unter **Verwaltung → [Mandanten-Name] Verwaltung → Experteneinstellungen** diese Schlüssel als zusätzliche Einstellung an und speichere:
 
-- **Memcache Host**: `idoit-memcached`
-- **Memcache Port**: `11211`
+- `memcache.host`: `idoit-memcached`
+- `memcache.port`: `11211`
 
 ## i-doit herunterladen
 

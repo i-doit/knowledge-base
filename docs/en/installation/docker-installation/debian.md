@@ -201,10 +201,10 @@ services:
 
 !!! warning "Replace `idoit_secure_password` with a strong, unique password."
 
-After installation, enable Memcached in i-doit under **Administration → System Settings → Memcache**:
+After installation, point i-doit to the Memcached container. There is no separate form for this: under **Administration → [Tenant Name] management → Expert settings**, add the following keys with **Add additional setting** and save:
 
-- **Memcache Host**: `idoit-memcached`
-- **Memcache Port**: `11211`
+- `memcache.host`: `idoit-memcached`
+- `memcache.port`: `11211`
 
 ## Download i-doit
 

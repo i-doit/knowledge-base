@@ -33,7 +33,7 @@ You have two ways to update:
 
 Open the update via one of the following methods:
 
-*   **Administration > [Tenant Name] Administration > i-doit Update**
+*   **Administration > [Tenant Name] management**, then the **i-doit Update** button
 *   Quicklaunch widget on the dashboard
 *   Direct URL: `http://i-doit-host/i-doit/?load=update`
 
@@ -93,7 +93,7 @@ After the so-called "Property Migration", everything should also be displayed in
 
 ### Step 8: Completion
 
-The update is complete. Details can be found in the linked log file. Click **Run i-doit v.[VERSION]** to return. Then clear the browser and i-doit cache under **Administration > [Tenant Name] Administration > System Repair and Cleanup**.
+The update is complete. Details can be found in the linked log file. Click **Run i-doit v.[VERSION]** to return. Then clear the browser and i-doit cache under **Administration > [Tenant Name] management > Repair and clean up**.
 
 [![Update-Complete](../assets/images/en/maintenance-and-operation/update/11-update.png)](../assets/images/en/maintenance-and-operation/update/11-update.png)
 

@@ -74,7 +74,7 @@ Both variants offer the same feature set for IT documentation. The differences l
 
 ## How do I get started?
 
-1. **Evaluate:** [Request a trial license](https://www.i-doit.com/i-doit-testen/) and try out i-doit
+1. **Evaluate:** [Request a trial license](https://www.i-doit.com/en/pwr/trial) and try out i-doit
 2. **Install:** Follow the [installation guide](../installation/index.md) (or book a cloud instance)
 3. **Set up:** Read [How do I start documenting?](how-to-start-documenting.md)
 4. **Plan:** Work through the [IT documentation checklist](it-documentation-checklist.md)

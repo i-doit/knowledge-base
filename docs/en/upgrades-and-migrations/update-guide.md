@@ -550,7 +550,7 @@ Now open the web interface updater. The update to v1.18 is displayed and selecte
 
 !!! attention "**Warning**"
     Before you begin, please make sure you have a complete backup that you have tested on a clean server, in case something goes wrong -- there is no going back!<br>
-    Read the update instructions for Debian 10 to 11 [here](https://www.debian.org/releases/bullseye/amd64/release-notes/ch-upgrading.en.html)
+    Read the update instructions for Debian 10 to 11 [here](https://www.debian.org/releases/bullseye/releasenotes)
 
 ??? example "I have a working complete backup"
 

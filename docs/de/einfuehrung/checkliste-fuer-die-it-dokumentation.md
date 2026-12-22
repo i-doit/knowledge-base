@@ -20,7 +20,7 @@ Diese Checkliste begleitet dich Schritt für Schritt von der Planung bis zum pro
 
 ## 2. i-doit kennenlernen
 
-- [ ] [Testlizenz anfordern](https://www.i-doit.com/i-doit-testen/) und i-doit evaluieren
+- [ ] [Testlizenz anfordern](https://www.i-doit.com/pwr/trial) und i-doit evaluieren
 - [ ] [Grundlagen](../grundlagen/index.md) in der Knowledge Base lesen
 - [ ] i-doit beschaffen: Objektpaket und Supportvertrag abschließen
 

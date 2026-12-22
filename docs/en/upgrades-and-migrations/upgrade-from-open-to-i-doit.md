@@ -54,7 +54,7 @@ Apply the valid license [in the Admin Center under **Licenses**](../maintenance-
 ## Clear Caches
 
 1. Log out of the Admin Center and log in to i-doit.
-2. Navigate to **Administration → System Tools → Cache / Database** and click **Clear entire cache**.
+2. Navigate to **Administration → [Tenant Name] management → Repair and clean up** and click **Clear complete Cache**.
 3. Clear the browser cache with **CTRL+F5**.
 
 ## Configure Permissions

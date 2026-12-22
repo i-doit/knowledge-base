@@ -33,7 +33,7 @@ Du hast zwei Wege für das Update:
 
 Öffne das Update über einen der folgenden Wege:
 
-*   **Verwaltung → [Mandanten-Name] Verwaltung → i-doit Update**
+*   **Verwaltung → [Mandanten-Name] Verwaltung**, dann die Schaltfläche **i-doit Update**
 *   Quicklaunch-Widget auf dem Dashboard
 *   Direkt-URL: `http://i-doit-host/i-doit/?load=update`
 

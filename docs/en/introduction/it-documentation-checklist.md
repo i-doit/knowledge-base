@@ -20,7 +20,7 @@ This checklist guides you step by step from planning to productive use of your I
 
 ## 2. Getting to Know i-doit
 
-- [ ] [Request a trial license](https://www.i-doit.com/i-doit-testen/) and evaluate i-doit
+- [ ] [Request a trial license](https://www.i-doit.com/en/pwr/trial) and evaluate i-doit
 - [ ] Read the [Basics](../basics/index.md) in the Knowledge Base
 - [ ] Procure i-doit: Purchase an object package and support contract
 
