@@ -48,6 +48,10 @@ C:\ProgramData\i-doit-discovery\apache-2.4\htdocs
 
 ## i-doit core
 
+### Saving "SIM card" removes the SIM card from other objects without a logbook entry (ID-12718, ID-12719)
+
+[i-doit_39_hotfix_ID-12718_e85fcb1.zip :material-file-download:](../../assets/downloads/hotfixes/39/i-doit_39_hotfix_ID-12718_e85fcb1.zip){ .md-button .md-button--primary }
+
 ### Install and update add-ons in the Add-on & Subscription Center (ID-12679)
 
 [i-doit_39_hotfix_ID-12679_417db18.zip :material-file-download:](../../assets/downloads/hotfixes/39/i-doit_39_hotfix_ID-12679_417db18.zip){ .md-button .md-button--primary }
