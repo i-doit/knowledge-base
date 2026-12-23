@@ -48,6 +48,10 @@ C:\ProgramData\i-doit-discovery\apache-2.4\htdocs
 
 ## i-doit core
 
+### View right on a single object allows creating objects of its object type (ID-12785)
+
+[i-doit_39_hotfix_ID-12785_f6dc741.zip :material-file-download:](../../assets/downloads/hotfixes/39/i-doit_39_hotfix_ID-12785_f6dc741.zip){ .md-button .md-button--primary }
+
 ### Saving "SIM card" removes the SIM card from other objects without a logbook entry (ID-12718, ID-12719)
 
 [i-doit_39_hotfix_ID-12718_e85fcb1.zip :material-file-download:](../../assets/downloads/hotfixes/39/i-doit_39_hotfix_ID-12718_e85fcb1.zip){ .md-button .md-button--primary }
