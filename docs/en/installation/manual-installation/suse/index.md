@@ -1,12 +1,12 @@
 ---
-title: SUSE Linux Enterprise Server 15 SP6
+title: SUSE Linux Enterprise Server 15 SP7
 description: "We explain which packages need to be installed and configured in a few steps in this article."
 icon: simple/suse
 status:
 lang: en
 ---
 
-!!! note "Tested with i-doit **38** and **openSUSE Leap 15.6** (compatible with SLES 15 SP6)"
+!!! note "Tested with i-doit **39.3** and **SUSE Linux Enterprise Server 15 SP7**"
 
 We explain which packages need to be installed and configured in a few steps in this article.
 
@@ -14,7 +14,7 @@ We explain which packages need to be installed and configured in a few steps in 
 
 The general [system requirements](../../system-requirements.md) apply.
 
-This article refers to [**openSUSE Leap 15.6**](https://www.opensuse.org/) and is also compatible with **SUSE Linux Enterprise Server 15 SP6**. To determine which version is in use, you can run the following command in the console:
+This article refers to **SUSE Linux Enterprise Server 15 SP7**. An earlier version of this article was tested with [**openSUSE Leap 15.6**](https://www.opensuse.org/). To determine which version is in use, you can run the following command in the console:
 
 ```sh
 cat /etc/os-release
@@ -30,23 +30,36 @@ uname -m
 
 ## Package installation
 
-The standard repositories of SUSE Linux Enterprise Server (SLES) already include almost all necessary packages to install
+The repositories of SUSE Linux Enterprise Server (SLES) 15 SP7 include all necessary packages to install
 
 -   the **Apache** HTTP Server 2.4,
--   the scripting language **PHP** 8.2,
--   the database management system **MariaDB** 10.11, and
+-   the scripting language **PHP** 8.3,
+-   the database management system **MariaDB** 11.8, and
 -   the caching server **memcached**.
+
+On SLES, the system must be registered first, otherwise no repositories are available. PHP is part of the **Web and Scripting** module, which has to be activated in addition. Replace `<REGCODE>` with your registration code:
+
+```sh
+sudo SUSEConnect -r <REGCODE>
+sudo SUSEConnect -p sle-module-web-scripting/15.7/x86_64
+```
+
+On openSUSE Leap, skip this step, the packages are included in the standard repositories.
+
+!!! warning "openSUSE Leap 15.6"
+
+    openSUSE Leap 15.6 installs PHP 8.2 and MariaDB 10.11. i-doit runs with it, but the setup shows the warning "WARNING! We discourage the use of PHP version below 8.3". For a new installation, SLES 15 SP7 with PHP 8.3 is the better choice.
 
 First, the packages are updated with zypper:
 
 ```sh
-sudo zypper refresh && sudo zypper update
+sudo zypper refresh && sudo zypper -n update
 ```
 
-Now the packages required by i-doit are installed. PHP 8.2 is included in the standard repositories of openSUSE Leap 15.6, so no additional repository is needed:
+Now the packages required by i-doit are installed:
 
 ```sh
-sudo zypper install apache2 apache2-mod_fcgid mariadb mariadb-client memcached sudo unzip wget moreutils php8 php8-cli php8-fpm php8-fpm-apache php8-ctype php8-curl php8-dom php8-fileinfo php8-gd php8-iconv php8-ldap php8-mbstring php8-mysql php8-opcache php8-openssl php8-pdo php8-phar php8-sockets php8-tokenizer php8-xmlreader php8-xmlwriter php8-zip php8-zlib
+sudo zypper -n install apache2 mariadb mariadb-client memcached sudo unzip wget php8 php8-cli php8-fpm php8-ctype php8-curl php8-dom php8-fileinfo php8-gd php8-iconv php8-ldap php8-mbstring php8-mysql php8-opcache php8-openssl php8-pdo php8-phar php8-sockets php8-tokenizer php8-xmlreader php8-xmlwriter php8-zip php8-zlib
 ```
 
 Optional packages: `php8-soap` (only for the OTRS ticket connector) and `php8-pgsql` (only for the JDisc add-on). All PHP extensions are listed in the [system requirements](../../system-requirements.md).
@@ -74,12 +87,24 @@ The installed packages for Apache HTTP Server, PHP, and MariaDB already come wit
 The default pool configuration is adjusted so that PHP-FPM listens on the right socket and runs as the Apache user:
 
 ```sh
-sudo sed -i "s|^listen = .*|listen = /var/run/php-fpm.sock|" /etc/php8/fpm/php-fpm.d/www.conf
+sudo sed -i "s|^listen = .*|listen = /run/php-fpm/php-fpm.sock|" /etc/php8/fpm/php-fpm.d/www.conf
 sudo sed -i "s|^;*listen.owner = .*|listen.owner = wwwrun|" /etc/php8/fpm/php-fpm.d/www.conf
 sudo sed -i "s|^;*listen.group = .*|listen.group = www|" /etc/php8/fpm/php-fpm.d/www.conf
 sudo sed -i "s|^user = .*|user = wwwrun|" /etc/php8/fpm/php-fpm.d/www.conf
 sudo sed -i "s|^group = .*|group = www|" /etc/php8/fpm/php-fpm.d/www.conf
 ```
+
+### AppArmor
+
+If AppArmor is active with the `php-fpm` profile (package `apparmor-profiles`, check with `sudo aa-status | grep php-fpm`), the profile only allows sockets below `/run/php-fpm/` and blocks read access to `/srv/www/htdocs`. PHP-FPM then does not start, or i-doit answers with HTTP 403. Allow the web directory in the local profile extension and reload the profile:
+
+```sh
+echo "/srv/www/htdocs/ r," | sudo tee -a /etc/apparmor.d/local/php-fpm
+echo "/srv/www/htdocs/** rwlk," | sudo tee -a /etc/apparmor.d/local/php-fpm
+sudo apparmor_parser -r /etc/apparmor.d/php-fpm
+```
+
+If `aa-status` does not list `php-fpm`, skip this step.
 
 ### PHP Configuration
 
@@ -281,7 +306,7 @@ ServerName i-doit
 
     <FilesMatch "\.php$">
         <If "-f %{REQUEST_FILENAME}">
-            SetHandler "proxy:unix:/var/run/php-fpm.sock|fcgi://localhost"
+            SetHandler "proxy:unix:/run/php-fpm/php-fpm.sock|fcgi://localhost"
         </If>
     </FilesMatch>
 </VirtualHost>
@@ -289,10 +314,13 @@ ServerName i-doit
 
 !!! note "i-doit ships custom Apache settings in files named .htaccess. These must be reviewed after each update and updated in the VirtualHost configuration."
 
-In the next step, the required Apache HTTP Server modules are activated and the services are restarted:
+In the next step, the required Apache HTTP Server modules are activated and the services are restarted. The `a2enmod` command on SUSE accepts only one module per call:
 
 ```sh
-sudo a2enmod rewrite proxy proxy_fcgi
+sudo a2enmod rewrite
+sudo a2enmod proxy
+sudo a2enmod proxy_fcgi
+sudo a2enmod headers
 sudo systemctl restart apache2 php-fpm
 ```
 
@@ -369,6 +397,8 @@ Finally, MariaDB is restarted:
 ```sh
 sudo systemctl restart mariadb
 ```
+
+!!! note "On SLES 15 SP7 (MariaDB 11.8), the MariaDB log reports `innodb_file_per_table` and `innodb_flush_method` as deprecated and `innodb_buffer_pool_instances` and `innodb_thread_concurrency` as removed. On openSUSE Leap 15.6 (MariaDB 10.11), it reports only `innodb_buffer_pool_instances` and `innodb_thread_concurrency` as removed. MariaDB starts anyway."
 
 ## Next Step
 

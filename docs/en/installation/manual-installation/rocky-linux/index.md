@@ -6,7 +6,7 @@ status:
 lang: en
 ---
 
-!!! note "Tested with i-doit **38** and **Rocky Linux 10.1**"
+!!! note "Tested with i-doit **39.3** and **Rocky Linux 10.3**"
 
 We explain which packages need to be installed and configured in a few steps in this article.
 
@@ -31,14 +31,14 @@ uname -m
 On an up-to-date system, the following will be installed:
 
 *   the **Apache** HTTP Server 2.4,
-*   the scripting language **PHP-FPM** 8.3,
+*   the scripting language **PHP-FPM** 8.4,
 *   the database management system **MariaDB** 10.11, and
 *   the caching server **memcached**
 
 First, packages are updated from the standard repositories:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf update
+sudo dnf update -y
 ```
 <!-- cSpell:enable -->
 For some packages, EPEL and the CRB repository (CodeReady Builder) are required:
@@ -48,16 +48,16 @@ sudo dnf install epel-release -y
 sudo dnf config-manager --set-enabled crb
 ```
 <!-- cSpell:enable -->
-Rocky Linux 10 ships PHP 8.3 and MariaDB 10.11 in its standard repositories, so no module streams need to be enabled.
+Rocky Linux 10 ships PHP 8.4 (as versioned `php8.4-*` packages) and MariaDB 10.11 in its standard repositories, so no module streams need to be enabled. The zip extension is in `php8.4-pecl-zip`, curl is part of `php8.4-common`.
 
 Installation of additional packages:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip sudo moreutils php php-fpm php-cli php-common php-curl php-gd php-ldap php-mbstring php-mysqlnd php-opcache php-pdo php-xml php-zip
+sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip nano sudo moreutils php8.4 php8.4-fpm php8.4-cli php8.4-common php8.4-gd php8.4-ldap php8.4-mbstring php8.4-mysqlnd php8.4-opcache php8.4-pdo php8.4-xml php8.4-pecl-zip
 ```
 <!-- cSpell:enable -->
 
-Optional packages: `php-pecl-memcached` (PHP extension for memcached, from the EPEL repository enabled above), `php-soap` (only for the OTRS ticket connector) and `php-pgsql` (only for the JDisc add-on). All PHP extensions are listed in the [system requirements](../../system-requirements.md).
+Optional packages: `php8.4-soap` (only for the OTRS ticket connector) and `php8.4-pgsql` (only for the JDisc add-on). The PHP extension for memcached (`php-pecl-memcached` from EPEL) is only available for PHP 8.3, there is no package for PHP 8.4. All PHP extensions are listed in the [system requirements](../../system-requirements.md).
 
 To ensure that the Apache HTTP Server, MariaDB, PHP-FPM, and memcached are also started at boot, the following commands are required:
 <!-- cSpell:disable -->
@@ -71,6 +71,9 @@ Then the services are started:
 sudo systemctl start httpd mariadb php-fpm memcached
 ```
 <!-- cSpell:enable -->
+
+!!! note "The following two commands are only needed if firewalld is active (`systemctl is-active firewalld`). Some images, for example cloud images, do not include firewalld. In that case skip the commands, or install and start firewalld first with `sudo dnf install -y firewalld` and `sudo systemctl enable --now firewalld`."
+
 Furthermore, the standard HTTP port 80 is allowed through the firewall. The firewall must be restarted after the adjustment:
 <!-- cSpell:disable -->
 ```sh
@@ -78,8 +81,6 @@ sudo firewall-cmd --permanent --add-service=http
 sudo systemctl restart firewalld.service
 ```
 <!-- cSpell:enable -->
-
-!!! note "These two commands are only needed if firewalld is active (`systemctl is-active firewalld`). Some images, for example cloud images, do not include firewalld. In that case skip the commands, or install and start firewalld first with `sudo dnf install -y firewalld` and `sudo systemctl enable --now firewalld`."
 
 !!! success "If you want to use i-doit via HTTPS, you need to create a corresponding VirtualHost configuration for port 443. [This is not covered here.](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/deploying_web_servers_and_reverse_proxies/setting-up-the-apache-http-web-server#configuring-tls-encryption-on-an-apache-http-server)"
 

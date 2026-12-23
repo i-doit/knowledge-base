@@ -23,7 +23,7 @@ Der Apache HTTP Server läuft mit den Rechten des Users **www-data** und der gle
 i-doit Ordner erstellen und die Dateien hinein kopieren:
 
 ```sh
-sudo cp i-doit.zip /var/www/html/
+sudo cp idoit-xx.zip /var/www/html/
 cd /var/www/html
 sudo unzip idoit-xx.zip
 sudo rm idoit-xx.zip
@@ -44,7 +44,7 @@ Der Apache HTTP Server läuft mit den Rechten des Users **apache** und der gleic
 i-doit Ordner erstellen und die Dateien hinein kopieren:
 
 ```sh
-sudo cp i-doit.zip /var/www/html/
+sudo cp idoit-xx.zip /var/www/html/
 cd /var/www/html
 sudo unzip idoit-xx.zip
 sudo rm idoit-xx.zip
@@ -63,8 +63,8 @@ sudo find . -type f -exec chmod 664 {} \;
 Der Apache HTTP Server läuft mit den Rechten des Users **wwwrun** und der Gruppe **www**. Das Hauptverzeichnis vom Apache HTTP Server lautet **/srv/www/htdocs/**:
 
 ```sh
-sudo cp i-doit.zip /var/www/html/
-cd /var/www/html
+sudo cp idoit-xx.zip /srv/www/htdocs/
+cd /srv/www/htdocs
 sudo unzip idoit-xx.zip
 sudo rm idoit-xx.zip
 ```
@@ -151,6 +151,14 @@ cd /var/www/html/
 
 Es ist zwingend erforderlich, die folgenden Befehle mit dem Benutzer auszuführen, mit dessen Rechten der Webserver läuft. Bei Debian basierten Betriebssystemen ist dies **www-data**, unter RHEL **apache** und SLES **wwwrun**.
 
+Die Beispiele unten nutzen die Werte für Debian und Ubuntu. Auf anderen Distributionen ersetzt du den Benutzer bei `sudo -u` und das Verzeichnis entsprechend:
+
+| Distribution | Webserver-Benutzer | i-doit-Verzeichnis |
+| --- | --- | --- |
+| Debian, Ubuntu | `www-data` | `/var/www/html/` |
+| RHEL, Rocky Linux | `apache` | `/var/www/html/` |
+| SLES | `wwwrun` | `/srv/www/htdocs/` |
+
 Die Optionen orientieren sich am Setup über die Web GUI.
 
 #### Geführte Installation über die Konsole
@@ -174,9 +182,12 @@ sudo -u www-data php console.php install --root-user mysqlrootuser --root-passwo
 ```
 <!-- cSpell:enable -->
 Nun wurde i-doit installiert. Wir benötigen noch einen [Mandant](../../administration/mandantenfaehigkeit.md). Diesen erstellen wir auch über die [console.php](../../automatisierung-und-integration/cli/index.md):
+!!! warning "Eigene Datenbank für den Mandanten"
+    Die Option `--database` von `tenant-create` benennt die neue Mandanten-Datenbank (Standard `idoit_data`). Sie darf nicht die Systemdatenbank `idoit_system` sein, sonst bricht der Befehl mit "Table 'idoit_system.isys_cats_person_list' doesn't exist" ab und hinterlässt einen kaputten Mandanteneintrag.
+
 <!-- cSpell:disable -->
 ```shell
-sudo -u www-data php console.php tenant-create --root-user mysqlrootuser --root-password mysqlrootpassword --database idoit_system --user mysqlidoituser --password mysqlidoitpassword --no-interaction --title "CMDB"
+sudo -u www-data php console.php tenant-create --root-user mysqlrootuser --root-password mysqlrootpassword --database idoit_data --user mysqlidoituser --password mysqlidoitpassword --no-interaction --title "CMDB"
 ```
 <!-- cSpell:enable -->
 ## Weitere Schritte

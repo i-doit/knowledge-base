@@ -6,7 +6,7 @@ status:
 lang: de
 ---
 
-!!! note "Getestet mit i-doit **38** und **Debian 13 Trixie**"
+!!! note "Getestet mit i-doit **39.3** und **Debian 13.8 Trixie**"
 
 Welche Pakete zu installieren und zu konfigurieren sind, erklären wir in wenigen Schritten in diesem Artikel. Wir verwenden eine Umgebung **ohne Desktop**.
 
@@ -46,7 +46,7 @@ zu installieren:
 
 ```shell
 apt update
-apt install apache2 php8.4-fpm mariadb-client mariadb-server memcached unzip sudo moreutils php php-{cli,common,curl,gd,ldap,mbstring,memcached,mysql,xml,zip}
+apt install -y apache2 php8.4-fpm mariadb-client mariadb-server memcached unzip sudo moreutils php php-{cli,common,curl,gd,ldap,mbstring,memcached,mysql,xml,zip}
 ```
 
 Optionale Pakete: `php-soap` (nur für den OTRS-Ticket-Connector) und `php-pgsql` (nur für das JDisc Add-on). Alle PHP Extensions findest du in den [Systemvoraussetzungen](../../systemvoraussetzungen.md).
@@ -93,7 +93,7 @@ Das `memory_limit` muss bei Bedarf z.B. bei sehr großen Reports oder umfangreic
 Der Wert (in Sekunden) von **session.gc_maxlifetime** sollte größer oder gleich dem **Session Timeout** in den [Systemeinstellungen](../systemeinstellungen.md) von i-doit sein.<br>
 Der Parameter **date.timezone** sollte auf die lokale Zeitzone angepasst werden (siehe [Liste unterstützter Zeitzonen](http://php.net/manual/de/timezones.php)).
 
-Anschließend werden die benötigten PHP-Module aktiviert und der Apache Webserver neu gestartet:
+Anschließend werden die benötigten PHP-Module aktiviert. Der Apache Webserver wird später nach seiner Konfiguration neu gestartet:
 
 ```shell
 sudo phpenmod i-doit memcached
@@ -272,7 +272,7 @@ Im nächsten Schritt werden der neue VHost und das nötige Apache-Modul **rewrit
 
 ```shell
 sudo a2dismod mpm_prefork
-sudo a2enmod mpm_event proxy proxy_fcgi setenvif rewrite
+sudo a2enmod mpm_event proxy proxy_fcgi setenvif rewrite expires headers
 sudo a2ensite i-doit
 sudo systemctl restart apache2 php8.4-fpm
 ```
@@ -285,7 +285,9 @@ Damit MariaDB eine gute Performance liefert und sicher betrieben werden kann, so
 sudo mariadb-secure-installation
 ```
 
-Der Modus für das Herunterfahren von InnoDB muss noch geändert werden. Der Wert `0` führt dazu, dass eine vollständige Bereinigung und eine Zusammenführung der Änderungspuffer durchgeführt wird, bevor MariaDB heruntergefahren wird:
+Auf Debian 13 gibt das Skript zuerst einen Hinweis aus, dass MariaDB unter Debian bereits sicher voreingestellt ist und das Skript in einer künftigen Version entfernt wird. Danach fragt es zusätzlich "Enter root user password or leave blank:". Das Passwort für **root** setzt das Skript trotzdem.
+
+Der Modus für das Herunterfahren von InnoDB muss noch geändert werden. Der Wert `0` führt dazu, dass eine vollständige Bereinigung und eine Zusammenführung der Änderungspuffer durchgeführt wird, bevor MariaDB heruntergefahren wird. Die Einstellung gilt nur bis zum nächsten Neustart von MariaDB, mehr braucht es für den folgenden Neustart nicht:
 
 ```shell
 mysql -u root -p -e "SET GLOBAL innodb_fast_shutdown = 0"
@@ -336,7 +338,9 @@ table_open_cache_instances = 8
 sql-mode = ""
 ```
 
-Abschließend wird MariaDB gestartet:
+Mit MariaDB 11.8 unter Debian 13 melden die Optionen `innodb_file_per_table` und `innodb_flush_method` beim Start von MariaDB eine Deprecation-Warnung. MariaDB startet trotzdem.
+
+Abschließend wird MariaDB neu gestartet:
 
 ```shell
 sudo systemctl restart mysql

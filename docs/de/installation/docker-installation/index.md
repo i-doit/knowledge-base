@@ -29,7 +29,7 @@ Vorgefertigter Stack aus zwei gehärteten Containern (`app` mit Apache + PHP + i
 | `db` | `registry.on.ops.docupike.net/i-doit/db:39` | MariaDB |
 | `nginx` (optional) | `nginx:1.27-alpine` | TLS-Reverse-Proxy |
 
-→ [Installation mit offiziellen Images](compose.md)
+→ [Installation mit offiziellen Images](compose.md) (die dort beschriebene Docker-Einrichtung nutzt das Docker-Repository für Debian 13 "trixie"; auf anderen Distributionen installierst du Docker nach der Docker-Dokumentation für diese Distribution)
 
 ### Mit eigenem Image-Build
 

@@ -6,7 +6,7 @@ status:
 lang: de
 ---
 
-!!! note "Getestet mit i-doit **38** und **Rocky Linux 10.1**"
+!!! note "Getestet mit i-doit **39.3** und **Rocky Linux 10.3**"
 
 Welche Pakete zu installieren und zu konfigurieren sind, erklären wir in wenigen Schritten in diesem Artikel.
 
@@ -31,7 +31,7 @@ uname -m
 Auf einem aktuell gehaltenen System werden
 
 *   der **Apache** HTTP Server 2.4,
-*   die Script-Sprache **PHP-FPM** 8.3,
+*   die Script-Sprache **PHP-FPM** 8.4,
 *   das Datenbankmanagementsystem **MariaDB** 10.11 und
 *   der Caching-Server **memcached**
 
@@ -40,7 +40,7 @@ installiert.
 Zunächst werden erste Pakete aus den Standard-Repositories aktualisiert:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf update
+sudo dnf update -y
 ```
 <!-- cSpell:enable -->
 Für einige Pakete werden EPEL und das CRB-Repository (CodeReady Builder) benötigt:
@@ -50,16 +50,16 @@ sudo dnf install epel-release -y
 sudo dnf config-manager --set-enabled crb
 ```
 <!-- cSpell:enable -->
-Rocky Linux 10 liefert PHP 8.3 und MariaDB 10.11 in den Standard-Repositories aus, Module müssen daher nicht aktiviert werden.
+Rocky Linux 10 liefert PHP 8.4 (als versionierte `php8.4-*`-Pakete) und MariaDB 10.11 in den Standard-Repositories aus, Module müssen daher nicht aktiviert werden. Die Zip-Extension steckt in `php8.4-pecl-zip`, curl ist Teil von `php8.4-common`.
 
 Die Installation weiterer Pakete:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip sudo moreutils php php-fpm php-cli php-common php-curl php-gd php-ldap php-mbstring php-mysqlnd php-opcache php-pdo php-xml php-zip
+sudo dnf install -y httpd httpd-tools mariadb-server mariadb memcached unzip nano sudo moreutils php8.4 php8.4-fpm php8.4-cli php8.4-common php8.4-gd php8.4-ldap php8.4-mbstring php8.4-mysqlnd php8.4-opcache php8.4-pdo php8.4-xml php8.4-pecl-zip
 ```
 <!-- cSpell:enable -->
 
-Optionale Pakete: `php-pecl-memcached` (PHP Extension für memcached, aus dem oben aktivierten EPEL-Repository), `php-soap` (nur für den OTRS-Ticket-Connector) und `php-pgsql` (nur für das JDisc Add-on). Alle PHP Extensions findest du in den [Systemvoraussetzungen](../../systemvoraussetzungen.md).
+Optionale Pakete: `php8.4-soap` (nur für den OTRS-Ticket-Connector) und `php8.4-pgsql` (nur für das JDisc Add-on). Die PHP Extension für memcached (`php-pecl-memcached` aus EPEL) gibt es nur für PHP 8.3, für PHP 8.4 gibt es kein Paket. Alle PHP Extensions findest du in den [Systemvoraussetzungen](../../systemvoraussetzungen.md).
 
 Damit der Apache HTTP Server, MariaDB, PHP-FPM und memcached auch beim Booten gestartet werden, sind diese Befehle erforderlich:
 <!-- cSpell:disable -->
@@ -73,6 +73,9 @@ Anschließend erfolgt der Start der Dienste:
 sudo systemctl start httpd mariadb php-fpm memcached
 ```
 <!-- cSpell:enable -->
+
+!!! note "Die folgenden beiden Befehle sind nur nötig, wenn firewalld aktiv ist (`systemctl is-active firewalld`). Manche Images, zum Beispiel Cloud-Images, enthalten kein firewalld. Dann überspringst du die Befehle oder installierst und startest firewalld vorher mit `sudo dnf install -y firewalld` und `sudo systemctl enable --now firewalld`."
+
 Weiterhin wird der Standard HTTP Port 80 über die Firewall erlaubt. Diese muss nach der Anpassung neu gestartet werden:
 <!-- cSpell:disable -->
 ```sh
@@ -80,8 +83,6 @@ sudo firewall-cmd --permanent --add-service=http
 sudo systemctl restart firewalld.service
 ```
 <!-- cSpell:enable -->
-
-!!! note "Diese beiden Befehle sind nur nötig, wenn firewalld aktiv ist (`systemctl is-active firewalld`). Manche Images, zum Beispiel Cloud-Images, enthalten kein firewalld. Dann überspringst du die Befehle oder installierst und startest firewalld vorher mit `sudo dnf install -y firewalld` und `sudo systemctl enable --now firewalld`."
 
 !!! success "Wenn du i-doit via HTTPS nutzen möchtest, musst du eine entsprechende VirtualHost-Konfiguration für Port 443 erstellen. [Dies wird hier nicht beschrieben.](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/deploying_web_servers_and_reverse_proxies/setting-up-the-apache-http-web-server#configuring-tls-encryption-on-an-apache-http-server)"
 
