@@ -65,6 +65,7 @@ plugins:
       strict: false
   - redirects:
       redirect_maps:
+        'upgrades-und-umzuege/upgrade-zu-mysql-5.6-oder-mariadb-10.0.md': '_archiv/upgrade-zu-mysql-5.6-oder-mariadb-10.0.md'
         'i-doit-add-ons/flows.md': 'i-doit-add-ons/flows/index.md'
         'i-doit-add-ons/mcp/index.md': 'i-doit-add-ons/i-doit-mcp/index.md'
         'i-doit-add-ons/checkmk2/index.md': 'i-doit-add-ons/shd-connect/checkmk-adapter.md'
@@ -373,7 +374,6 @@ nav:
       - i-doit update Anleitung: upgrades-und-umzuege/update-anleitung.md
       - Upgrade von i-doit open auf i-doit: upgrades-und-umzuege/upgrade-von-open-auf-i-doit.md
       - Update von i-doit open 1.4.8 auf 1.8: upgrades-und-umzuege/update-von-open-1.4.8-auf-1.8.md
-      - Upgrade zu MySQL 5.6 oder MariaDB 10.0: upgrades-und-umzuege/upgrade-zu-mysql-5.6-oder-mariadb-10.0.md
       - Umzug einer Installation unter GNU/Linux: upgrades-und-umzuege/umzug-einer-installation-unter-linux.md
       - Umzug von Windows zu Linux: upgrades-und-umzuege/umzug-von-windows-zu-linux.md
       - Umzug von Linux zu Windows: upgrades-und-umzuege/umzug-von-linux-zu-windows.md

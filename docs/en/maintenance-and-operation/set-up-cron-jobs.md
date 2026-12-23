@@ -201,10 +201,10 @@ Make it executable:
 sudo chmod +x /usr/local/bin/idoit-jobs
 ```
 
-Then only one line in the crontab:
+Then only one line in the crontab of www-data (`sudo crontab -e -u www-data`):
 
 ```bash
-5 1 * * *  www-data  /usr/local/bin/idoit-jobs > /var/www/html/log/cronjobs.log 2>&1
+5 1 * * *  /usr/local/bin/idoit-jobs > /var/www/html/log/cronjobs.log 2>&1
 ```
 
 ### Script: idoit (Console Wrapper)
@@ -250,9 +250,9 @@ Set up an SMTP relay (e.g., with [msmtp](https://marlam.de/msmtp/)), then cronjo
 ```bash
 sudo apt install moreutils
 
-# In the crontab:
+# In the crontab of www-data (sudo crontab -e -u www-data):
 MAILTO="admin@company.com"
-5 1 * * *  www-data  chronic /usr/local/bin/idoit-jobs
+5 1 * * *  chronic /usr/local/bin/idoit-jobs
 ```
 
 ### Check Log Files

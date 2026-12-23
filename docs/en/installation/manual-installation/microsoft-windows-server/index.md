@@ -30,7 +30,7 @@ After clicking **Install**, all required components are installed in the backgro
 The following are installed:
 
 -   **Apache 2.4**
--   **PHP 8.2**
+-   **PHP 8.4**
 -   **MariaDB 10.6**
 -   **i-doit**
 

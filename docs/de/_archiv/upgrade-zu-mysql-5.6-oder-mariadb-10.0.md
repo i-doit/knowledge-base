@@ -4,6 +4,8 @@ description: "Ab i-doit Version 1.7 benötigst du mindestens MySQL 5.6 oder Mari
 icon: fontawesome/brands/linux
 status:
 lang: de
+search:
+  exclude: true
 ---
 
 Ab i-doit Version 1.7 benötigst du mindestens **MySQL 5.6** oder **MariaDB 10.0** (vorher: MySQL 5.5 / MariaDB 5.5). Dieser Artikel beschreibt die Upgrade-Schritte für die verschiedenen [unterstützten Betriebssysteme](../installation/manuelle-installation/index.md).
