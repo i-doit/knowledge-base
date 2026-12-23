@@ -74,7 +74,7 @@ Beide Varianten bieten denselben Funktionsumfang bei der IT-Dokumentation. Die U
 
 ## Wie starte ich?
 
-1. **Evaluieren:** [Testlizenz anfordern](https://www.i-doit.com/i-doit-testen/) und i-doit ausprobieren
+1. **Evaluieren:** [Testlizenz anfordern](https://www.i-doit.com/pwr/trial) und i-doit ausprobieren
 2. **Installieren:** [Installationsanleitung](../installation/index.md) folgen (oder Cloud-Instanz buchen)
 3. **Einrichten:** [Wie beginne ich zu dokumentieren?](wie-beginne-ich-zu-dokumentieren.md) lesen
 4. **Planen:** [Checkliste für die IT-Dokumentation](checkliste-fuer-die-it-dokumentation.md) abarbeiten

@@ -164,7 +164,7 @@ Der Assistent fragt einige Credentials und Einstellungen ab. In Klammern angegeb
 Anschließend kann ein [Mandant](../../administration/mandantenfaehigkeit.md) über das [Admin-Center](../../administration/admin-center.md) oder über die [console.php](../../automatisierung-und-integration/cli/index.md) erstellt werden.
 
 ```shell
-sudo -u www-data php console.php create-tenant
+sudo -u www-data php console.php tenant-create
 ```
 
 #### Automatisierte Installation über die Konsole

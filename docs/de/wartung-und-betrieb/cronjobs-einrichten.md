@@ -255,11 +255,10 @@ Damit ggf. Fehler abgefangen und an den zuständigen Systemadministrator gemelde
 
 !!! attention "chronic unter SLES"
 
-    Das Paket **moreutils** und somit das Tool **chronic** sind kein Bestandteil von [SLES](../installation/manuelle-installation/suse/index.md). Daher muss **chronic** manuell von der Website heruntergeladen werden:
+    Das Paket **moreutils** und somit das Tool **chronic** sind kein Bestandteil von [SLES](../installation/manuelle-installation/suse/index.md). Daher muss **chronic** manuell aus dem Git-Repository geholt werden:
 
-        wget https://git.joeyh.name/index.cgi/moreutils.git/plain/chronic
-        chmod +x chronic
-        sudo mv chronic /usr/bin/
+        git clone https://git.joeyh.name/git/moreutils.git
+        sudo install -m 755 moreutils/chronic /usr/bin/chronic
         wget -O - https://cpanmin.us | perl - --sudo App::cpanminus
         sudo cpanm --notest --install IPC::Run
 

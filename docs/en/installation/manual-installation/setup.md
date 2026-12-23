@@ -164,7 +164,7 @@ The wizard asks for some credentials and settings. Values shown in brackets are 
 A [tenant](../../administration/multi-tenancy.md) can then be created via the [Admin Center](../../administration/admin-center.md) or via the [console.php](../../automation-and-integration/cli/index.md).
 
 ```shell
-sudo -u www-data php console.php create-tenant
+sudo -u www-data php console.php tenant-create
 ```
 
 #### Automated installation via Console

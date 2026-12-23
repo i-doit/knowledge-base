@@ -75,7 +75,7 @@ Am Beispiel eines Wechsels von PHP 8.2 auf PHP 8.3 mit PHP-FPM:
     sudo a2enmod proxy_fcgi setenvif rewrite
     sudo systemctl restart php8.3-fpm apache2
     ```
-7. i-doit-Cache leeren unter **Verwaltung → Systemreparatur und Bereinigung**
+7. i-doit-Cache leeren unter **Verwaltung → [Mandanten-Name] Verwaltung → Systemreparatur und Bereinigung**
 </div>
 
 ---
@@ -307,8 +307,8 @@ php -r 'echo php_sapi_name();'
 ### i-doit prüfen
 
 1. Öffne i-doit im Browser und prüfe ob alles funktioniert
-2. Gehe zu **Verwaltung → Systemreparatur und Bereinigung** und leere den Cache
-3. Prüfe die Systemübersicht unter **Verwaltung → Systemübersicht** — dort siehst du die aktive PHP-Version
+2. Gehe zu **Verwaltung → [Mandanten-Name] Verwaltung → Systemreparatur und Bereinigung** und leere den Cache
+3. Prüfe die aktive PHP-Version unter **Verwaltung → [Mandanten-Name] Verwaltung** im Abschnitt **System Config Check**
 
 ### Alte PHP-Version entfernen
 

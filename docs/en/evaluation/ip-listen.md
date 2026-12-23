@@ -59,7 +59,7 @@ The list can be extended with additional objects without using the **Host Addres
 
 The **IP List** category offers a target-actual comparison: You can check whether the documented IP addresses and hostnames are actually assigned. To do this, i-doit sends ICMP packets ("pings") and starts NSLOOKUP queries. The i-doit server needs access to the respective network for this.
 
-You can have individual entries or all entries checked one after another. Under **Administration > [Tenant Name] Administration > Settings for [Tenant Name] > Options for IP List**, you define which command-line tools are used. The Apache user must be allowed to execute these.
+You can have individual entries or all entries checked one after another. Under **Administration > [Tenant Name] management > Settings for [Tenant Name] > Options for the IP-List**, you define which command-line tools are used. The Apache user must be allowed to execute these.
 
 *   **Ping**: Send ICMP packet to IP address
 *   **NSLOOKUP**: Determine IP address for hostname

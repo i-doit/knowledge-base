@@ -54,7 +54,7 @@ Spiele die gueltige Lizenz [im Admin-Center unter **Licenses**](../wartung-und-b
 ## Caches leeren
 
 1. Melde dich vom Admin-Center ab und in i-doit an.
-2. Navigiere zu **Verwaltung → Systemtools → Cache / Datenbank** und klicke auf **Kompletten Cache leeren**.
+2. Navigiere zu **Verwaltung → [Mandanten-Name] Verwaltung → Systemreparatur und Bereinigung** und klicke auf **Kompletten Cache leeren**.
 3. Leere den Browser-Cache mit **STRG+F5**.
 
 ## Rechte konfigurieren
