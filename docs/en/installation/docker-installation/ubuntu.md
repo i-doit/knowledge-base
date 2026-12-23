@@ -6,7 +6,7 @@ status:
 lang: en
 ---
 
-!!! note "Tested with i-doit **38** and **Ubuntu 24.04 LTS (Noble Numbat)**"
+!!! note "Tested with i-doit **39.3** and **Ubuntu 24.04 LTS (Noble Numbat)**"
 
 This guide describes the manual installation of i-doit as Docker containers on Ubuntu GNU/Linux.
 
@@ -32,9 +32,10 @@ Docker is set up using the official install script:
 ```sh
 curl -fsSL https://get.docker.com -o get-docker.sh
 sudo sh get-docker.sh
-sudo apt-get install -y docker-compose-plugin
 ```
 <!-- cSpell:enable -->
+
+The install script also installs the Docker Compose plugin.
 
 ## Create Project Structure
 
@@ -63,14 +64,14 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 RUN docker-php-ext-configure gd --with-jpeg \
     && docker-php-ext-configure ldap --with-libdir=lib/x86_64-linux-gnu/ \
-    && docker-php-ext-install -j$(nproc) gd pdo pdo_mysql pdo_pgsql ldap xml zip mysqli opcache sockets
+    && docker-php-ext-install -j$(nproc) gd pdo pdo_mysql pdo_pgsql ldap xml zip mysqli opcache sockets bcmath soap
 RUN pecl install memcached && docker-php-ext-enable memcached
 RUN a2enmod rewrite headers
 WORKDIR /var/www/html
 ```
 <!-- cSpell:enable -->
 
-`pdo_pgsql` (and `libpq-dev`) is only needed for the JDisc add-on. If you use the OTRS ticket connector, add `soap` to `docker-php-ext-install`.
+`pdo_pgsql` (and `libpq-dev`) is only needed for the JDisc add-on.
 
 ## Create Configuration Files
 
@@ -92,6 +93,7 @@ short_open_tag = On
 upload_max_filesize = 128M
 date.timezone = Europe/Berlin
 session.gc_maxlifetime = 604800
+display_errors = Off
 ```
 <!-- cSpell:enable -->
 
@@ -140,9 +142,9 @@ sudo nano /opt/idoit-docker/config/idoit-cron
 # Cleanup (daily)
 0 3 * * * www-data /usr/local/bin/php /var/www/html/console.php auth-cleanup --user admin --password admin --tenantId 1 --no-interaction >> /var/log/apache2/cron.log 2>&1
 15 3 * * * www-data /usr/local/bin/php /var/www/html/console.php system-objectcleanup --objectStatus 1 --user admin --password admin --tenantId 1 --no-interaction >> /var/log/apache2/cron.log 2>&1
-# Flows add-on (every minute, only if the add-on is installed)
-* * * * * www-data /usr/local/bin/php /var/www/html/console.php flows:time-trigger --user admin --password admin --tenantId 1 --no-interaction >> /var/log/apache2/cron.log 2>&1
-* * * * * www-data /usr/local/bin/php /var/www/html/console.php flows:perform --user admin --password admin --tenantId 1 --no-interaction >> /var/log/apache2/cron.log 2>&1
+# Flows add-on (every minute): remove the leading # once the add-on is installed
+# * * * * * www-data /usr/local/bin/php /var/www/html/console.php flows:time-trigger --user admin --password admin --tenantId 1 --no-interaction >> /var/log/apache2/cron.log 2>&1
+# * * * * * www-data /usr/local/bin/php /var/www/html/console.php flows:perform --user admin --password admin --tenantId 1 --no-interaction >> /var/log/apache2/cron.log 2>&1
 ```
 <!-- cSpell:enable -->
 

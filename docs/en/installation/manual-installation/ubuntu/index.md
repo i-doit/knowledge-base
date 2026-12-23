@@ -6,7 +6,7 @@ status:
 lang: en
 ---
 
-!!! note "Tested with i-doit **38** and **Ubuntu 24.04.4 LTS**"
+!!! note "Tested with i-doit **39.3** and **Ubuntu 24.04.5 LTS**"
 
 We explain which packages need to be installed and configured in a few steps in this article. We use an environment without a **desktop**.
 
@@ -17,7 +17,7 @@ We explain which packages need to be installed and configured in a few steps in 
 
 The general [system requirements](../../system-requirements.md).
 
-This article refers to **Ubuntu 24.04.4 "Noble Numbat"**. To determine which Ubuntu version is in use, you can run the following command in the console:
+This article refers to **Ubuntu 24.04.5 "Noble Numbat"**. To determine which Ubuntu version is in use, you can run the following command in the console:
 
 ```shell
 cat /etc/os-release
@@ -44,10 +44,22 @@ to install:
 
 ```shell
 sudo apt update
-sudo apt install apache2 mariadb-client mariadb-server memcached unzip sudo moreutils php-cli php-common php-curl php-fpm php-gd php-ldap php-mbstring php-memcached php-mysql php-opcache php-xml php-zip
+sudo apt install -y apache2 mariadb-client mariadb-server memcached unzip sudo moreutils php-cli php-common php-curl php-fpm php-gd php-ldap php-mbstring php-memcached php-mysql php-opcache php-xml php-zip
 ```
 
 Optional packages: `php-soap` (only for the OTRS ticket connector) and `php-pgsql` (only for the JDisc add-on). All PHP extensions are listed in the [system requirements](../../system-requirements.md).
+
+!!! note "PHP 8.4"
+    Ubuntu 24.04 ships PHP 8.3. The i-doit setup recommends PHP 8.4, which is available for Ubuntu 24.04 via the PPA `ppa:ondrej/php` with versioned `php8.4-*` packages:
+
+    <!-- cSpell:disable -->
+    ```shell
+    sudo add-apt-repository -y ppa:ondrej/php
+    sudo apt install -y php8.4-cli php8.4-common php8.4-curl php8.4-fpm php8.4-gd php8.4-ldap php8.4-mbstring php8.4-memcached php8.4-mysql php8.4-opcache php8.4-xml php8.4-zip
+    ```
+    <!-- cSpell:enable -->
+
+    In that case use the 8.4 paths in the following steps: `/etc/php/8.4/`, `phpenmod -v 8.4`, the socket `php8.4-fpm.sock` and the service `php8.4-fpm`. The PPA also updates unversioned packages such as `php-memcached` and pulls in PHP 8.5 packages with them, so use the versioned package names.
 
 ## Configuration
 
@@ -91,7 +103,7 @@ The `memory_limit` must be increased if needed, e.g., for very large reports or 
 The value (in seconds) of **session.gc_maxlifetime** should be greater than or equal to the **Session Timeout** in the [system settings](../system-settings.md) of i-doit.
 The **date.timezone** parameter should be adjusted to the local time zone (see [list of supported time zones](http://php.net/manual/en/timezones.php)).
 
-Then the required PHP modules are activated and the Apache web server is restarted:
+Then the required PHP modules are activated. The Apache web server is restarted later, after its configuration:
 
 ```shell
 sudo phpenmod i-doit memcached
@@ -270,7 +282,7 @@ In the next step, the new VHost and the required Apache modules are activated, a
 
 ```shell
 sudo a2dismod mpm_prefork
-sudo a2enmod mpm_event proxy proxy_fcgi setenvif rewrite
+sudo a2enmod mpm_event proxy proxy_fcgi setenvif rewrite expires headers
 sudo a2ensite i-doit
 sudo systemctl restart apache2 php8.3-fpm
 ```
@@ -283,7 +295,7 @@ To ensure MariaDB delivers good performance and can be operated securely, you sh
 sudo mysql_secure_installation
 ```
 
-The InnoDB shutdown mode still needs to be changed. The value `0` causes a full purge and change buffer merge to be performed before MariaDB shuts down:
+The InnoDB shutdown mode still needs to be changed. The value `0` causes a full purge and change buffer merge to be performed before MariaDB shuts down. The setting applies only until the next restart of MariaDB, which is all that is needed for the following restart:
 
 ```shell
 mysql -u root -p -e "SET GLOBAL innodb_fast_shutdown = 0"
@@ -334,7 +346,7 @@ table_open_cache_instances = 8
 sql-mode = ""
 ```
 
-Finally, MariaDB is started:
+Finally, MariaDB is restarted:
 
 ```shell
 sudo systemctl restart mysql

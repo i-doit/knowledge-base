@@ -1,12 +1,12 @@
 ---
-title: Red Hat Enterprise Linux 9.6
-description: i-doit installation auf RHEL 9.6
+title: Red Hat Enterprise Linux 9
+description: i-doit installation auf RHEL 9
 icon: material/redhat
 status:
 lang: de
 ---
 
-!!! note "Getestet mit i-doit **38** und RHEL 9.6"
+!!! note "Getestet mit i-doit **39.3** auf **AlmaLinux 9.9** (kompatibel zu RHEL 9)"
 
 Welche Pakete zu installieren und zu konfigurieren sind, erklären wir in wenigen Schritten in diesem Artikel.
 
@@ -31,7 +31,7 @@ uname -m
 Auf einem aktuell gehaltenen System werden
 
 *   der **Apache** HTTP Server 2.4,
-*   die Script-Sprache **PHP-FPM** 8.3,
+*   die Script-Sprache **PHP-FPM** 8.4,
 *   das Datenbankmanagementsystem **MariaDB** 10.11 und
 *   der Caching-Server **memcached**
 
@@ -40,20 +40,20 @@ installiert.
 Zunächst werden erste Pakete aus den Standard-Repositories aktualisiert:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf update
+sudo dnf update -y
 ```
 <!-- cSpell:enable -->
-Installieren von PHP 8.3 und MariaDB über Module Stream:
+Installieren von PHP 8.4 und MariaDB über Module Stream:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf module enable php:8.3 mariadb:10.11 -y
-sudo dnf module install php:8.3 mariadb:10.11 -y
+sudo dnf module enable php:8.4 mariadb:10.11 -y
+sudo dnf module install php:8.4 mariadb:10.11 -y
 ```
 <!-- cSpell:enable -->
 Die Installation weiterer Pakete erfolgt danach:
 <!-- cSpell:disable -->
 ```sh
-sudo dnf install httpd boost-program-options memcached unzip php php-{cli,common,fpm,gd,ldap,mbstring,mysqlnd,pdo,pecl-zip,xml} -y
+sudo dnf install httpd boost-program-options memcached unzip nano php php-{cli,common,fpm,gd,ldap,mbstring,mysqlnd,pdo,pecl-zip,xml} -y
 ```
 <!-- cSpell:enable -->
 
@@ -80,6 +80,8 @@ sudo firewall-cmd --permanent --add-service=http
 sudo systemctl restart firewalld.service
 ```
 <!-- cSpell:enable -->
+!!! note "Diese beiden Befehle sind nur nötig, wenn firewalld aktiv ist (`systemctl is-active firewalld`). Manche Images, zum Beispiel Cloud-Images, enthalten kein firewalld. Dann überspringst du die Befehle oder installierst und startest firewalld vorher mit `sudo dnf install -y firewalld` und `sudo systemctl enable --now firewalld`."
+
 !!! info "Für HTTPS müssen weitere Schritte durchgeführt werden die hier nicht behandelt werden, siehe [Sicherheit und Schutz](../../../wartung-und-betrieb/sicherheit-und-schutz.md)"
 
 ## Konfiguration
@@ -317,7 +319,7 @@ sudo mysql_secure_installation
 <!-- cSpell:enable -->
 !!! warning "Aktivieren Sie die Socket-Authentifizierung **nicht** für den Benutzer root, da dies i-doit daran hindern würde, eine Verbindung zur Datenbank herzustellen."
 
-Anschließend wird MariaDB gestoppt und auf [slow shutdown](https://mariadb.com/kb/en/innodb-system-variables/#innodb_fast_shutdown) gesetzt:
+Anschließend wird MariaDB auf [slow shutdown](https://mariadb.com/kb/en/innodb-system-variables/#innodb_fast_shutdown) gesetzt. Das greift beim Neustart von MariaDB weiter unten:
 <!-- cSpell:disable -->
 ```sh
 mysql -u root -p -e"SET GLOBAL innodb_fast_shutdown = 0"

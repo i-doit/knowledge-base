@@ -6,7 +6,7 @@ status:
 lang: de
 ---
 
-!!! note "Getestet mit i-doit **38** und **Ubuntu 24.04.4 LTS**"
+!!! note "Getestet mit i-doit **39.3** und **Ubuntu 24.04.5 LTS**"
 
 Welche Pakete zu installieren und zu konfigurieren sind, erklären wir in wenigen Schritten in diesem Artikel. Wir verwenden eine Umgebung ohne **Desktop**.
 
@@ -17,7 +17,7 @@ Welche Pakete zu installieren und zu konfigurieren sind, erklären wir in wenige
 
 Es gelten die allgemeinen [Systemvoraussetzungen](../../systemvoraussetzungen.md).
 
-Dieser Artikel bezieht sich auf **Ubuntu 24.04.4 "Noble Numbat"**. Um zu bestimmen, welche Ubuntu Version eingesetzt wird, kann auf der Konsole dieser Befehl ausgeführt werden:
+Dieser Artikel bezieht sich auf **Ubuntu 24.04.5 "Noble Numbat"**. Um zu bestimmen, welche Ubuntu Version eingesetzt wird, kann auf der Konsole dieser Befehl ausgeführt werden:
 
 ```shell
 cat /etc/os-release
@@ -44,10 +44,22 @@ zu installieren:
 
 ```shell
 sudo apt update
-sudo apt install apache2 mariadb-client mariadb-server memcached unzip sudo moreutils php-cli php-common php-curl php-fpm php-gd php-ldap php-mbstring php-memcached php-mysql php-opcache php-xml php-zip
+sudo apt install -y apache2 mariadb-client mariadb-server memcached unzip sudo moreutils php-cli php-common php-curl php-fpm php-gd php-ldap php-mbstring php-memcached php-mysql php-opcache php-xml php-zip
 ```
 
 Optionale Pakete: `php-soap` (nur für den OTRS-Ticket-Connector) und `php-pgsql` (nur für das JDisc Add-on). Alle PHP Extensions findest du in den [Systemvoraussetzungen](../../systemvoraussetzungen.md).
+
+!!! note "PHP 8.4"
+    Ubuntu 24.04 liefert PHP 8.3 aus. Das i-doit Setup empfiehlt PHP 8.4. Für Ubuntu 24.04 bekommst du PHP 8.4 über die PPA `ppa:ondrej/php` mit versionierten `php8.4-*`-Paketen:
+
+    <!-- cSpell:disable -->
+    ```shell
+    sudo add-apt-repository -y ppa:ondrej/php
+    sudo apt install -y php8.4-cli php8.4-common php8.4-curl php8.4-fpm php8.4-gd php8.4-ldap php8.4-mbstring php8.4-memcached php8.4-mysql php8.4-opcache php8.4-xml php8.4-zip
+    ```
+    <!-- cSpell:enable -->
+
+    Verwende dann in den folgenden Schritten die Pfade für 8.4: `/etc/php/8.4/`, `phpenmod -v 8.4`, den Socket `php8.4-fpm.sock` und den Dienst `php8.4-fpm`. Die PPA aktualisiert auch unversionierte Pakete wie `php-memcached` und zieht dabei Pakete für PHP 8.5 mit. Verwende deshalb die versionierten Paketnamen.
 
 ## Konfiguration
 
@@ -91,7 +103,7 @@ Das `memory_limit` muss bei Bedarf z.B. bei sehr großen Reports oder umfangreic
 Der Wert (in Sekunden) von **session.gc_maxlifetime** sollte größer oder gleich dem **Session Timeout** in den [Systemeinstellungen](../systemeinstellungen.md) von i-doit sein.
 Der Parameter **date.timezone** sollte auf die lokale Zeitzone angepasst werden (siehe [Liste unterstützter Zeitzonen](http://php.net/manual/de/timezones.php)).
 
-Anschließend werden die benötigten PHP-Module aktiviert und der Apache Webserver neu gestartet:
+Anschließend werden die benötigten PHP-Module aktiviert. Der Apache Webserver wird später nach seiner Konfiguration neu gestartet:
 
 ```shell
 sudo phpenmod i-doit memcached
@@ -269,7 +281,7 @@ Im nächsten Schritt werden der neue VHost und das nötige Apache-Modul **rewrit
 
 ```shell
 sudo a2dismod mpm_prefork
-sudo a2enmod mpm_event proxy proxy_fcgi setenvif rewrite
+sudo a2enmod mpm_event proxy proxy_fcgi setenvif rewrite expires headers
 sudo a2ensite i-doit
 sudo systemctl restart apache2 php8.3-fpm
 ```
@@ -282,7 +294,7 @@ Damit MariaDB eine gute Performance liefert und sicher betrieben werden kann, so
 sudo mysql_secure_installation
 ```
 
-Der Modus für das Herunterfahren von InnoDB muss noch geändert werden. Der Wert `0` führt dazu, dass eine vollständige Bereinigung und eine Zusammenführung der Änderungspuffer durchgeführt wird, bevor MariaDB heruntergefahren wird:
+Der Modus für das Herunterfahren von InnoDB muss noch geändert werden. Der Wert `0` führt dazu, dass eine vollständige Bereinigung und eine Zusammenführung der Änderungspuffer durchgeführt wird, bevor MariaDB heruntergefahren wird. Die Einstellung gilt nur bis zum nächsten Neustart von MariaDB, mehr braucht es für den folgenden Neustart nicht:
 
 ```shell
 mysql -u root -p -e "SET GLOBAL innodb_fast_shutdown = 0"
@@ -333,7 +345,7 @@ table_open_cache_instances = 8
 sql-mode = ""
 ```
 
-Abschließend wird MariaDB gestartet:
+Abschließend wird MariaDB neu gestartet:
 
 ```shell
 sudo systemctl restart mysql

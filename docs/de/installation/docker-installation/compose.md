@@ -6,7 +6,7 @@ status:
 lang: de
 ---
 
-!!! note "Getestet mit i-doit **39** und **Debian 13 Trixie**"
+!!! note "Getestet mit i-doit **39** und **Ubuntu 24.04 LTS (Noble Numbat)**"
 
 Diese Anleitung beschreibt die Installation von i-doit Pro mit den offiziellen Container-Images der i-doit group über Docker Compose. Der Stack besteht aus zwei Services — `app` (Apache + PHP + i-doit) und `db` (MariaDB) — und ist auf einem Linux-Server in wenigen Minuten einsatzbereit.
 
@@ -30,7 +30,7 @@ sudo apt-get install -y ca-certificates curl gnupg openssl
 ```
 <!-- cSpell:enable -->
 
-Docker wird über das offizielle Repository eingerichtet:
+Docker wird über das offizielle Repository eingerichtet. Die Befehle gelten für Debian 13 "trixie"; auf anderen Distributionen folgst du der [Docker-Installationsanleitung](https://docs.docker.com/engine/install/) für diese Distribution:
 <!-- cSpell:disable -->
 ```sh
 sudo install -m 0755 -d /etc/apt/keyrings
@@ -443,6 +443,8 @@ sudo docker compose down --volumes --rmi all
 
 !!! danger "Datenverlust"
     `--volumes` löscht die Volumes `app` und `db` unwiderruflich. Vorher sichern, falls die Daten weiter benötigt werden.
+
+`--rmi all` entfernt nur die Images der Tags, die aktuell in `compose.yaml` stehen. Images älterer Tags, die vor einem Update gezogen wurden (zum Beispiel `:39`), bleiben liegen und müssen separat entfernt werden.
 
 ## Fehlerbehebung
 

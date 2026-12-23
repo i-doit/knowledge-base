@@ -6,7 +6,7 @@ status:
 lang: en
 ---
 
-!!! note "Tested with i-doit **38** and **Debian 13 "trixie"**"
+!!! note "Tested with i-doit **39.3** and **Debian 13.8 "trixie"**"
 
 We explain which packages need to be installed and configured in a few steps in this article. We use an environment **without a desktop**.
 
@@ -46,7 +46,7 @@ to install:
 
 ```shell
 apt update
-apt install apache2 php8.4-fpm mariadb-client mariadb-server memcached unzip sudo moreutils php php-{cli,common,curl,gd,ldap,mbstring,memcached,mysql,xml,zip}
+apt install -y apache2 php8.4-fpm mariadb-client mariadb-server memcached unzip sudo moreutils php php-{cli,common,curl,gd,ldap,mbstring,memcached,mysql,xml,zip}
 ```
 
 Optional packages: `php-soap` (only for the OTRS ticket connector) and `php-pgsql` (only for the JDisc add-on). All PHP extensions are listed in the [system requirements](../../system-requirements.md).
@@ -93,7 +93,7 @@ The `memory_limit` must be increased if needed, e.g., for very large reports or 
 The value (in seconds) of **session.gc_maxlifetime** should be greater than or equal to the **Session Timeout** in the [system settings](../system-settings.md) of i-doit.<br>
 The **date.timezone** parameter should be adjusted to the local time zone (see [list of supported time zones](http://php.net/manual/en/timezones.php)).
 
-Then the required PHP modules are activated and the Apache web server is restarted:
+Then the required PHP modules are activated. The Apache web server is restarted later, after its configuration:
 
 ```shell
 sudo phpenmod i-doit memcached
@@ -272,7 +272,7 @@ In the next step, the new VHost and the required Apache module **rewrite** are a
 
 ```shell
 sudo a2dismod mpm_prefork
-sudo a2enmod mpm_event proxy proxy_fcgi setenvif rewrite
+sudo a2enmod mpm_event proxy proxy_fcgi setenvif rewrite expires headers
 sudo a2ensite i-doit
 sudo systemctl restart apache2 php8.4-fpm
 ```
@@ -285,7 +285,9 @@ To ensure MariaDB delivers good performance and can be operated securely, you sh
 sudo mariadb-secure-installation
 ```
 
-The InnoDB shutdown mode still needs to be changed. The value `0` causes a full purge and change buffer merge to be performed before MariaDB shuts down:
+On Debian 13 the script first prints a note that MariaDB is secure by default in Debian and that the script will be removed in a future release. It then additionally asks "Enter root user password or leave blank:". The script still sets the password for **root**.
+
+The InnoDB shutdown mode still needs to be changed. The value `0` causes a full purge and change buffer merge to be performed before MariaDB shuts down. The setting applies only until the next restart of MariaDB, which is all that is needed for the following restart:
 
 ```shell
 mysql -u root -p -e "SET GLOBAL innodb_fast_shutdown = 0"
@@ -336,7 +338,9 @@ table_open_cache_instances = 8
 sql-mode = ""
 ```
 
-Finally, MariaDB is started:
+With MariaDB 11.8 on Debian 13, the options `innodb_file_per_table` and `innodb_flush_method` log a deprecation warning when MariaDB starts. MariaDB starts anyway.
+
+Finally, MariaDB is restarted:
 
 ```shell
 sudo systemctl restart mysql

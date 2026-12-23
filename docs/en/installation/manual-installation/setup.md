@@ -23,7 +23,7 @@ The Apache HTTP Server runs with the permissions of the user **www-data** and th
 Create the i-doit folder and copy the files into it:
 
 ```sh
-sudo cp i-doit.zip /var/www/html/
+sudo cp idoit-xx.zip /var/www/html/
 cd /var/www/html
 sudo unzip idoit-xx.zip
 sudo rm idoit-xx.zip
@@ -44,7 +44,7 @@ The Apache HTTP Server runs with the permissions of the user **apache** and the 
 Create the i-doit folder and copy the files into it:
 
 ```sh
-sudo cp i-doit.zip /var/www/html/
+sudo cp idoit-xx.zip /var/www/html/
 cd /var/www/html
 sudo unzip idoit-xx.zip
 sudo rm idoit-xx.zip
@@ -63,8 +63,8 @@ sudo find . -type f -exec chmod 664 {} \;
 The Apache HTTP Server runs with the permissions of the user **wwwrun** and the group **www**. The main directory of the Apache HTTP Server is **/srv/www/htdocs/**:
 
 ```sh
-sudo cp i-doit.zip /var/www/html/
-cd /var/www/html
+sudo cp idoit-xx.zip /srv/www/htdocs/
+cd /srv/www/htdocs
 sudo unzip idoit-xx.zip
 sudo rm idoit-xx.zip
 ```
@@ -151,6 +151,14 @@ cd /var/www/html/
 
 It is mandatory to execute the following commands with the user whose permissions the web server runs under. On Debian-based operating systems, this is **www-data**, on RHEL **apache**, and on SLES **wwwrun**.
 
+The examples below use the Debian and Ubuntu values. On other distributions, replace the user in `sudo -u` and the directory accordingly:
+
+| Distribution | Web server user | i-doit directory |
+| --- | --- | --- |
+| Debian, Ubuntu | `www-data` | `/var/www/html/` |
+| RHEL, Rocky Linux | `apache` | `/var/www/html/` |
+| SLES | `wwwrun` | `/srv/www/htdocs/` |
+
 The options are based on the setup via the Web GUI.
 
 #### Guided installation via Console
@@ -174,9 +182,12 @@ sudo -u www-data php console.php install --root-user mysqlrootuser --root-passwo
 ```
 <!-- cSpell:enable -->
 i-doit is now installed. We still need a [tenant](../../administration/multi-tenancy.md). We also create this via the [console.php](../../automation-and-integration/cli/index.md):
+!!! warning "Use a separate database for the tenant"
+    The `--database` option of `tenant-create` names the new tenant database (default `idoit_data`). It must not be the system database `idoit_system`, otherwise the command aborts with "Table 'idoit_system.isys_cats_person_list' doesn't exist" and leaves a broken tenant entry behind.
+
 <!-- cSpell:disable -->
 ```shell
-sudo -u www-data php console.php tenant-create --root-user mysqlrootuser --root-password mysqlrootpassword --database idoit_system --user mysqlidoituser --password mysqlidoitpassword --no-interaction --title "CMDB"
+sudo -u www-data php console.php tenant-create --root-user mysqlrootuser --root-password mysqlrootpassword --database idoit_data --user mysqlidoituser --password mysqlidoitpassword --no-interaction --title "CMDB"
 ```
 <!-- cSpell:enable -->
 ## Further Steps
