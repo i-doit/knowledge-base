@@ -533,7 +533,7 @@ Baue es, ersetze das `image:` des `app`-Services durch dein Tag und führe `dock
 
 ### Kommandozeilenwerkzeug eines Add-ons nicht gefunden (zum Beispiel `idoitcmk`)
 
-Add-on-Installer laufen als Webserver-Benutzer (UID 33) und können nur in den Anwendungsbaum schreiben. Ein Werkzeug, das das Add-on auf einem klassischen Server nach `/usr/local/bin` legen würde, fehlt im Container deshalb (`idoitcmk: not found`), und der Anwendungsbaum überlebt ein Neuerstellen ohnehin nicht (siehe **Persistenz**). Verweise das Add-on entweder auf das Werkzeug in seinem Modulverzeichnis (bei Checkmk unter **Verwaltung → Add-ons → Check_MK**) oder backe die Binärdatei in das abgeleitete Image:
+Add-on-Installer laufen als Webserver-Benutzer (UID 33) und können nur in den Anwendungsbaum schreiben. Ein Werkzeug, das das Add-on auf einem klassischen Server nach `/usr/local/bin` legen würde, fehlt im Container deshalb (`idoitcmk: not found`), und der Anwendungsbaum überlebt ein Neuerstellen ohnehin nicht (siehe [Persistenz](#persistenz-was-das-neuerstellen-eines-containers-uberlebt)). Verweise das Add-on entweder auf das Werkzeug in seinem Modulverzeichnis (bei Checkmk unter **Verwaltung → Add-ons → Check_MK**) oder backe die Binärdatei in das abgeleitete Image, indem du diese Zeile in das Dockerfile aus dem vorherigen Eintrag aufnimmst:
 <!-- cSpell:disable -->
 ```dockerfile
 COPY --chmod=755 idoitcmk /usr/local/bin/idoitcmk
