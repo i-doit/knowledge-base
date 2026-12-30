@@ -13,7 +13,7 @@ Standardmäßig erkennt i-doit eine synchronisierte Person am Benutzernamen, sie
 
 ## Schritt 1: objectGUID als zusätzliches Attribut importieren
 
-Öffne **Verwaltung → Import und Schnittstellen → LDAP → Attributerweiterung**, klicke auf **Editieren**, trage `objectGUID` als **Feldtitel 1** ein und speichere. Der Name muss genau dem Attributnamen im Verzeichnis entsprechen.
+Öffne **Verwaltung → Import und Schnittstellen → LDAP → Attributerweiterung**, klicke auf **Editieren**, trage `objectGUID` als **Feldname 1** ein und speichere. Der Name muss genau dem Attributnamen im Verzeichnis entsprechen.
 
 [![Attributerweiterung mit objectGUID](../../assets/images/de/benutzerauthentifizierung-und-verwaltung/ldap-verzeichnis/anmeldeattribut-aendern/1-cla.png)](../../assets/images/de/benutzerauthentifizierung-und-verwaltung/ldap-verzeichnis/anmeldeattribut-aendern/1-cla.png)
 
@@ -52,7 +52,7 @@ ldap.DEBUG: User with username "hackerman" found. Syncing..
 Da die Personen über ihre `objectGUID` gefunden werden, behält der Sync die vorhandenen Objekte und benennt nur den Login um:
 
 ```text
-ldap.DEBUG: User with username "hackerman@synetics.test" found. Syncing.. Username has changed from "hackerman" to "hackerman@synetics.test". User hackerman@synetics.test has been reactivated.
+ldap.DEBUG: User with username "hackerman@synetics.test" found. Syncing.. Username has changed from "hackerman" to "hackerman@synetics.test".
 ```
 
 Objekt-IDs, Rechte, Gruppenmitgliedschaften und Kontaktzuweisungen bleiben erhalten. Deine Benutzer melden sich ab jetzt mit dem neuen Namen an, in diesem Beispiel mit ihrem `userPrincipalName`.
@@ -67,7 +67,7 @@ Attention! A user with the username 'hackerman' already exists, but with a diffe
 Failed synchronizing user: CN=hackerman,OU=Users,DC=synetics,DC=test
 ```
 
-Die Person gilt dann als nicht mehr im Verzeichnis vorhanden und wird archiviert. Zur Reparatur leerst du die **Eindeutige Kennung** im Servereintrag, führst den Sync einmal aus, damit das Attribut gefüllt wird, setzt die eindeutige Kennung wieder und synchronisierst ein zweites Mal.
+Die Person gilt dann als nicht mehr im Verzeichnis vorhanden und wird archiviert (oder gelöscht bzw. gesperrt, je nach `deletedUsersBehaviour`). Zur Reparatur leerst du die **Eindeutige Kennung** im Servereintrag, führst den Sync einmal aus, damit das Attribut gefüllt wird, setzt die eindeutige Kennung wieder und synchronisierst ein zweites Mal.
 
 **Auch das neue Attribut kann sich ändern.** Der `userPrincipalName` ändert sich, wenn ein Konto umbenannt wird, zum Beispiel nach einer Heirat. Das ist unkritisch, solange die `objectGUID` die eindeutige Kennung bleibt: Der Sync folgt der Umbenennung genauso wie oben beschrieben. Nur der Benutzer muss sich mit dem neuen Namen anmelden.
 

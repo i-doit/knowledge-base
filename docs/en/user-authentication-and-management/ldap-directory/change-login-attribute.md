@@ -52,7 +52,7 @@ Open **Administration → Import and Interfaces → LDAP → Directories**, sele
 Because the persons are found by their `objectGUID`, the sync keeps the existing objects and only renames the login:
 
 ```text
-ldap.DEBUG: User with username "hackerman@synetics.test" found. Syncing.. Username has changed from "hackerman" to "hackerman@synetics.test". User hackerman@synetics.test has been reactivated.
+ldap.DEBUG: User with username "hackerman@synetics.test" found. Syncing.. Username has changed from "hackerman" to "hackerman@synetics.test".
 ```
 
 Object IDs, permissions, group memberships and contact assignments stay as they are. Your users log in with the new name from now on, in this example with their `userPrincipalName`.
@@ -67,7 +67,7 @@ Attention! A user with the username 'hackerman' already exists, but with a diffe
 Failed synchronizing user: CN=hackerman,OU=Users,DC=synetics,DC=test
 ```
 
-The person is then treated as no longer present in the directory and archived. To recover, clear the **Unique identifier** in the server entry, run the sync once so that the attribute is filled, set the unique identifier again and run the sync a second time.
+The person is then treated as no longer present in the directory and archived (or deleted or locked, depending on `deletedUsersBehaviour`). To recover, clear the **Unique identifier** in the server entry, run the sync once so that the attribute is filled, set the unique identifier again and run the sync a second time.
 
 **The attribute can still change.** The `userPrincipalName` changes when an account is renamed, for example after a marriage. That is fine as long as the `objectGUID` stays the unique identifier: the sync follows the rename in the same way as described above. Only the user has to log in with the new name.
 
