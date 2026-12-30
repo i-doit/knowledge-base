@@ -45,7 +45,7 @@ If you still run the MariaDB bundled with XAMPP, stop the modules in the XAMPP C
 
 !!! info "Check the first line of the dump"
     Some MariaDB versions write the line `/*!999999\- enable the sandbox mode */` or `/*M!999999\- enable the sandbox mode */` into the first line of a dump (see the [list of affected versions](migration-linux-to-windows.md#export-database-from-linux)). This includes MariaDB 10.11.19.
-    Older MariaDB versions cannot import this line. In our test, the MariaDB 10.11.10 shipped with the Windows Installer imported such a dump without errors.
+    Older MariaDB versions cannot import this line, so it depends on the MariaDB version of your Windows Installer system whether the import works. In our test, MariaDB 10.11.10 imported such a dump without errors.
     You only need to delete the line in an editor if the import aborts with the error described below.
 
 ### Reusing the XAMPP server
@@ -62,7 +62,7 @@ If the Windows Installer is to run on the same server, remove the old services a
 ## Import Data on the Windows Installer System
 
 All commands are executed in the command prompt of the new Windows Server (press ++windows+r++, type `cmd` and press Enter).
-The Windows Installer uses the following [credentials](../installation/manual-installation/microsoft-windows-server/index.md#credentials): MariaDB `root` with the password `idoit`. If your Windows Installer displayed generated passwords at the end of the installation, use the `root` password shown there.
+The Windows Installer uses the following [credentials](../installation/manual-installation/microsoft-windows-server/index.md#credentials): MariaDB `root` with the password `idoit`.
 
 ### Stop Apache
 
@@ -100,6 +100,14 @@ Grant the database user from `src\config.inc.php` access to the new databases. R
 GRANT ALL PRIVILEGES ON idoit_system.* TO idoit@localhost IDENTIFIED BY 'mypasswd';
 GRANT ALL PRIVILEGES ON idoit_data.* TO idoit@localhost IDENTIFIED BY 'mypasswd';
 ```
+
+The connection to a tenant database uses the user stored for the tenant in the table `isys_mandator` of the system database, which is not necessarily the user from `src\config.inc.php`. After the import described below, check which user each tenant uses:
+
+```sql
+SELECT isys_mandator__title, isys_mandator__db_name, isys_mandator__db_user, isys_mandator__db_host, isys_mandator__db_port FROM idoit_system.isys_mandator;
+```
+
+If a tenant uses a different user, create it with the password it had under XAMPP and grant it access to its tenant database in the same way. Otherwise the login to this tenant fails.
 
 Exit the MySQL client with `exit;` and import the dumps from the XAMPP installation:
 

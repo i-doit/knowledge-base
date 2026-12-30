@@ -45,7 +45,7 @@ Nutzt du noch die in XAMPP enthaltene MariaDB, stoppe stattdessen die Module im 
 
 !!! info "Erste Zeile des Dumps prüfen"
     Einige MariaDB-Versionen schreiben die Zeile `/*!999999\- enable the sandbox mode */` oder `/*M!999999\- enable the sandbox mode */` in die erste Zeile eines Dumps (siehe [Liste der betroffenen Versionen](umzug-von-linux-zu-windows.md#datenbank-aus-linux-exportieren)). Dazu gehört auch MariaDB 10.11.19.
-    Ältere MariaDB-Versionen können diese Zeile nicht importieren. In unserem Test hat die im Windows Installer enthaltene MariaDB 10.11.10 einen solchen Dump ohne Fehler importiert.
+    Ältere MariaDB-Versionen können diese Zeile nicht importieren, es hängt also von der MariaDB-Version deines Windows-Installer-Systems ab, ob der Import funktioniert. In unserem Test hat MariaDB 10.11.10 einen solchen Dump ohne Fehler importiert.
     Du musst die Zeile nur dann in einem Editor löschen, wenn der Import mit dem unten beschriebenen Fehler abbricht.
 
 ### XAMPP-Server weiterverwenden
@@ -62,7 +62,7 @@ Soll der Windows Installer auf demselben Server laufen, entferne nach dem Export
 ## Daten auf dem Windows-Installer-System importieren
 
 Alle Befehle werden in der Eingabeaufforderung des neuen Windows Servers ausgeführt (++windows+r++ drücken, `cmd` eingeben und Enter drücken).
-Der Windows Installer verwendet folgende [Zugangsdaten](../installation/manuelle-installation/microsoft-windows-server/index.md#credentials): MariaDB `root` mit dem Passwort `idoit`. Hat dein Windows Installer am Ende der Installation generierte Passwörter angezeigt, verwende das dort angezeigte `root`-Passwort.
+Der Windows Installer verwendet folgende [Zugangsdaten](../installation/manuelle-installation/microsoft-windows-server/index.md#credentials): MariaDB `root` mit dem Passwort `idoit`.
 
 ### Apache stoppen
 
@@ -100,6 +100,14 @@ Berechtige den Datenbankbenutzer aus `src\config.inc.php` für die neuen Datenba
 GRANT ALL PRIVILEGES ON idoit_system.* TO idoit@localhost IDENTIFIED BY 'mypasswd';
 GRANT ALL PRIVILEGES ON idoit_data.* TO idoit@localhost IDENTIFIED BY 'mypasswd';
 ```
+
+Die Verbindung zu einer Mandanten-Datenbank nutzt den Benutzer, der für den Mandanten in der Tabelle `isys_mandator` der Systemdatenbank hinterlegt ist. Das ist nicht zwingend der Benutzer aus `src\config.inc.php`. Prüfe nach dem unten beschriebenen Import, welchen Benutzer jeder Mandant verwendet:
+
+```sql
+SELECT isys_mandator__title, isys_mandator__db_name, isys_mandator__db_user, isys_mandator__db_host, isys_mandator__db_port FROM idoit_system.isys_mandator;
+```
+
+Verwendet ein Mandant einen anderen Benutzer, lege ihn mit dem Passwort an, das er unter XAMPP hatte, und berechtige ihn auf die gleiche Weise für seine Mandanten-Datenbank. Andernfalls scheitert die Anmeldung an diesem Mandanten.
 
 Verlasse den MySQL-Client mit `exit;` und importiere die Dumps aus der XAMPP-Installation:
 
