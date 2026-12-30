@@ -1,6 +1,6 @@
 ---
 title: Dokumentation von End of Life Daten
-description: Erfahre, wie du End of Life (EOL) Daten effizient in i-doit verwaltest, von der manuellen Erfassung bis hin zu ressourcenschonenden Ansatz und Report-Kategorien.
+description: Erfahre, wie du End of Life (EOL) Daten effizient in i-doit verwaltest, von der manuellen Erfassung direkt am Asset bis zur zentralen Liste pro Geräteklasse mit Report-Kategorie, befüllt per CSV-Import.
 lang: de
 ---
 
@@ -8,11 +8,12 @@ lang: de
 
 Die Überwachung von End of Life (EOL) und End of Support (EOS) Daten ist essenziell für ein proaktives Lifecycle-Management. In i-doit gibt es verschiedene Strategien, um diese Daten zu pflegen, Lizenzen zu sparen und die Informationen für deine Kollegen intuitiv nutzbar zu machen.
 
-Im Folgenden stellen wir dir verschiedene Lösungsansätze vor, von der klassischen Dokumentation direkt am Asset bis hin zu einem innovativen "Intuitiv-Ansatz" mit zentraler Pflege auf Modell-Ebene.
+Im Folgenden stellen wir dir verschiedene Lösungsansätze vor, von der klassischen Dokumentation direkt am Asset bis hin zu einer zentralen Liste pro Geräteklasse, die über eine Report-Kategorie an jedem Gerät angezeigt wird.
+Der letzte Abschnitt zeigt Schritt für Schritt, wie die zentrale Liste eingerichtet und per [CSV-Import](../daten-konsolidieren/csv-datenimport/index.md) befüllt wird.
 
 ## Ansatz 1: Dezentrale Dokumentation direkt am Asset
 
-Bei diesem klassischen Ansatz erstellst du eine benutzerdefinierte Kategorie (z.B. "Lifecycle"), die du direkt den jeweiligen Hardware-Objekttypen (Server, Client, Switch etc.) zuweist.
+Bei diesem klassischen Ansatz erstellst du eine [benutzerdefinierte Kategorie](../grundlagen/benutzerdefinierte-kategorien.md) (z.B. "Lifecycle"), die du direkt den jeweiligen Hardware-Objekttypen (Server, Client, Switch etc.) zuweist.
 
 * **Attribute:** End of Sale, End of Support, End of Life, Status.
 * **Vorteil:** Die Information ist physisch direkt am jeweiligen Asset sichtbar.
@@ -22,7 +23,7 @@ Bei diesem klassischen Ansatz erstellst du eine benutzerdefinierte Kategorie (z.
 
 Um Redundanzen zu vermeiden, kannst du EOL-Daten zentral bündeln. Ein sehr flexibler Weg ist die Nutzung von Listen-Kategorien (Multi-Value).
 
-1. Du erstellst einen Objekttyp (z.B. "End of Life") und darin ein Sammel-Objekt pro Geräteklasse (z.B. ein Objekt namens "Switche").
+1. Du erstellst einen [Objekttyp](../grundlagen/benutzerdefinierte-objekttypen.md) (z.B. "End of Life") und darin ein Sammel-Objekt pro Geräteklasse (z.B. ein Objekt namens "Switche").
 2. Diesem Objekt weist du eine benutzerdefinierte **Multi-Value Kategorie** (z.B. "EOL Switche") zu.
 3. Die Kategorie enthält Attribute wie *Modell*, *End of Life Datum* und *Quelle/Link*.
 4. **Umsetzung:** Für jedes existierende Modell in deiner Infrastruktur legst du in dieser Kategorie einen neuen Eintrag (Zeile) an.
@@ -38,7 +39,7 @@ Diese Methode ist besonders benutzerfreundlich ("Kollegentest-geprüft"), übers
 1. Erstelle in der Objekttypgruppe "Andere" für jeden Objekttyp einen eigenen Objekttyp (z.B. "EOL-Switche", "EOL-Router").
 2. Von diesem Typ erstellst du **genau ein Objekt** (z.B. "Switche").
 3. Erstelle für den Objekttypen eine benutzerdefinierte Kategorie (z.B. "Switch-EOL-Daten"), die diesem Objekttyp zugewiesen wird.
-4. Die verschiedenen Modelle des Objekttyps legst du bei der Konfiguration der Kategorie als einzelne **Felder** (Typ: *Datum ohne Zeitangabe*) an. Das Feld heißt dann beispielsweise "Aruba Instant On 1430".
+4. Die verschiedenen Modelle des Objekttyps legst du bei der Konfiguration der Kategorie als einzelne **Felder** (Typ *Datum und Uhrzeit*, Zusatz *Ohne Uhrzeit*) an. Das Feld heißt dann beispielsweise "Aruba Instant On 1430".
 5. **Konfiguration der Übersichtsseite:** Richte die Übersichtsseite dieses Objekts so ein, dass alle Felder dieser Kategorie sofort angezeigt werden.
 
 * **Vorteile:** Extrem intuitive Pflege für die Kollegen (einfache Datumsauswahl via Kalender-Widget); alle EOL-Daten einer Geräteklasse auf einen Blick; sehr ressourcen- und lizenzschonend.
@@ -50,7 +51,7 @@ Wenn du dich für die zentrale Pflege (Ansatz 2 oder 3) entscheidest, möchtest 
 
 Das löst du elegant über eine **benutzerdefinierte Kategorie vom Typ "Report"**:
 
-1. Erstelle einen Report, der die Modell-Zuweisung des spezifischen Geräts mit den zentralen EOL-Daten abgleicht.
+1. Erstelle einen [Report](../auswertungen/report-manager.md), der die Modell-Zuweisung des spezifischen Geräts mit den zentralen EOL-Daten abgleicht.
 2. Erstelle eine Kategorie vom Typ "Report", die diesen Report als Inhalt hat.
 3. Weise die Kategorie dem Objekttyp zu.
 4. **Ergebnis:** Öffnest du den Switch, siehst du in der Kategorie "EOL Report" sofort das für dieses Modell zutreffende EOL-Datum, obwohl der Datensatz zentral gepflegt wird.
@@ -60,11 +61,11 @@ Das löst du elegant über eine **benutzerdefinierte Kategorie vom Typ "Report"*
 Egal für welchen Ansatz du dich entscheidest, die initialen Daten oder regelmäßige Updates kannst du auch automatisieren:
 
 * **CSV-Import:** Wenn Hersteller Listen mit Support-Zeiträumen bereitstellen, kannst du diese Daten als CSV aufbereiten und gebündelt in deine EOL-Kategorien importieren.
-* **API-Skript:** Für eine vollständige Automatisierung kann ein Skript (z.B. 1x täglich) eine externe Quelle oder CSV abfragen, die Modelle mit deiner i-doit CMDB abgleichen und die EOL-Daten via API in die entsprechenden Kategorien schreiben.
+* **API-Skript:** Für eine vollständige Automatisierung kann ein Skript (z.B. 1x täglich) eine externe Quelle oder CSV abfragen, die Modelle mit deiner i-doit CMDB abgleichen und die EOL-Daten via [API](../i-doit-add-ons/api/index.md) in die entsprechenden Kategorien schreiben.
 
 ## Schritt für Schritt: Zentrale Liste mit Report-Kategorie
 
-Dieser Abschnitt zeigt Ansatz 2 in Kombination mit der Report-Kategorie, getestet mit i-doit 38.
+Dieser Abschnitt zeigt Ansatz 2 in Kombination mit der Report-Kategorie, erstellt mit i-doit 38 und geprüft mit i-doit 39.
 Das Beispiel verwendet Switche, das Vorgehen funktioniert aber für jeden Objekttyp, der die Kategorie **Modell** nutzt.
 
 ### 1. Objekttyp und Listen-Objekt anlegen
@@ -79,7 +80,7 @@ Lege unter **Verwaltung → Datenstruktur → Benutzerdefinierte Kategorien** di
 *   **Objekttypen:** End of Life
 *   **Konstante:** `C__CATG__CUSTOM_FIELDS_EOL_SWITCHES`
 *   **Listen-Kategorie ("Multi-Value"):** Ja
-*   **Felder:** Manufacturer (Textfeld), Model (Textfeld), End of Sale, End of Support und End of Life (jeweils Datum und Zeit, Zusatz **Ohne Zeit**) sowie Source (Link)
+*   **Felder:** Manufacturer (Textfeld), Model (Textfeld), End of Sale, End of Support und End of Life (jeweils Datum und Uhrzeit, Zusatz **Ohne Uhrzeit**) sowie Source (Link)
 
 [![Konfiguration der Multi-Value-Kategorie EOL Switches](../assets/images/de/anwendungsfaelle/end-of-life/1-eol.png)](../assets/images/de/anwendungsfaelle/end-of-life/1-eol.png)
 
@@ -167,11 +168,11 @@ Lege eine zweite benutzerdefinierte Kategorie **End of Life** mit dem Objekttyp 
 Wähle unter **Zusatz** den Report **EOL data of this device**.
 Der Feldtitel kann leer bleiben.
 
-[![Konfiguration der Report-Kategorie End of Life](../assets/images/de/anwendungsfaelle/end-of-life/5-eol.png)](../assets/images/de/anwendungsfaelle/end-of-life/5-eol.png)
+[![Konfiguration der Report-Kategorie End of Life](../assets/images/de/anwendungsfaelle/end-of-life/4-eol.png)](../assets/images/de/anwendungsfaelle/end-of-life/4-eol.png)
 
 Jeder Switch hat jetzt die Kategorie **End of Life**, die den zu seinem Modell passenden Eintrag der zentralen Liste anzeigt:
 
-[![Kategorie End of Life eines Switches mit den EOL-Daten seines Modells](../assets/images/de/anwendungsfaelle/end-of-life/4-eol.png)](../assets/images/de/anwendungsfaelle/end-of-life/4-eol.png)
+[![Kategorie End of Life eines Switches mit den EOL-Daten seines Modells](../assets/images/de/anwendungsfaelle/end-of-life/5-eol.png)](../assets/images/de/anwendungsfaelle/end-of-life/5-eol.png)
 
 ### 6. Optional: Übersichtsreport der betroffenen Geräte
 

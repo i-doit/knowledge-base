@@ -67,7 +67,7 @@ Whichever approach you choose, you can also automate the initial data and regula
 
 ## Step by Step: Central List with Report Category
 
-This section shows approach 2 combined with the report category, tested with i-doit 38.
+This section shows approach 2 combined with the report category, created with i-doit 38 and verified with i-doit 39.
 The example uses switches; the same procedure works for any object type that uses the category **Model**.
 
 ### 1. Create the Object Type and the List Object
@@ -170,11 +170,11 @@ Create a second custom category **End of Life** with the object type **Switch**,
 Under **Addition**, select the report **EOL data of this device**.
 The field title can stay empty.
 
-[![Configuration of the report category End of Life](../assets/images/en/use-cases/end-of-life/5-eol.png)](../assets/images/en/use-cases/end-of-life/5-eol.png)
+[![Configuration of the report category End of Life](../assets/images/en/use-cases/end-of-life/4-eol.png)](../assets/images/en/use-cases/end-of-life/4-eol.png)
 
 Every switch now has the category **End of Life**, which shows the entry of the central list that matches its model:
 
-[![Category End of Life of a switch with the EOL data of its model](../assets/images/en/use-cases/end-of-life/4-eol.png)](../assets/images/en/use-cases/end-of-life/4-eol.png)
+[![Category End of Life of a switch with the EOL data of its model](../assets/images/en/use-cases/end-of-life/5-eol.png)](../assets/images/en/use-cases/end-of-life/5-eol.png)
 
 ### 6. Optional: Overview Report of Affected Devices
 
