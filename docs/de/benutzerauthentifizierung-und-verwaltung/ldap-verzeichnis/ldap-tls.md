@@ -64,23 +64,27 @@ service apache2 restart
 Prüfe vom i-doit-Server aus, ob das Zertifikat für den Hostnamen vertraut wird, den du in der LDAP-Server-Konfiguration verwendest:
 
 ```shell
-echo | openssl s_client -connect ldap.synetics.test:636 2>/dev/null | grep "Verify return code"
+echo | openssl s_client -connect ldap.synetics.test:636 -verify_hostname ldap.synetics.test 2>/dev/null | grep "Verify return code"
 ```
+
+Die Option `-verify_hostname` ist wichtig: Ohne sie vergleicht `openssl s_client` den Hostnamen nicht und meldet `0 (ok)` auch bei einem Zertifikat, das auf einen anderen Namen ausgestellt ist.
 
 | Ausgabe | Bedeutung |
 | ------- | --------- |
 | `Verify return code: 0 (ok)` | Dem Zertifikat wird vertraut, LDAPS funktioniert. |
-| `Verify return code: 18 (self-signed certificate)` | Das Zertifikat ist noch nicht im Zertifikatsspeicher. Wiederhole Schritt 2 und prüfe die Endung `.crt` und `/etc/ssl/certs/`. |
+| `Verify return code: 20 (unable to get local issuer certificate)` oder `21 (unable to verify the first certificate)`, bei einem selbstsignierten Serverzertifikat `18 (self-signed certificate)` | Das Zertifikat der Zertifizierungsstelle (oder das selbstsignierte Zertifikat) ist noch nicht im Zertifikatsspeicher. Wiederhole Schritt 2 und prüfe die Endung `.crt` und `/etc/ssl/certs/`. |
 | `Verify return code: 62 (hostname mismatch)` | Das Zertifikat enthält den Hostnamen nicht, mit dem du dich verbindest (siehe unten). |
 
 ### Selbstsignierte Zertifikate
 
 Schritt 2 funktioniert auch mit selbstsignierten Zertifikaten: Das Serverzertifikat selbst wird in den Zertifikatsspeicher importiert und ist danach vertrauenswürdig. Entscheidend ist der **Hostname**. Der **Host** in der [LDAP-Server-Konfiguration](index.md#server) von i-doit muss genau der Name sein, auf den das Zertifikat ausgestellt ist (CN oder Subject Alternative Name). Trägst du die IP-Adresse oder einen anderen Alias ein, scheitert der LDAP-Bind mit `Can't contact LDAP server`, obwohl dem Zertifikat vertraut wird. Eine zusätzliche `TLS_CACERT`-Zeile in `/etc/ldap/ldap.conf`, die auf das einzelne Zertifikat zeigt, behebt das nicht, das importierte Zertifikat ist bereits Teil des Standardbündels `/etc/ssl/certs/ca-certificates.crt`.
 
-Lässt sich das Zertifikat nicht mit dem richtigen Namen neu ausstellen, kannst du die Zertifikatsprüfung als letzten Ausweg abschalten. Ergänze dazu in `/etc/ldap/ldap.conf` die folgende Zeile und starte Apache neu:
+Lässt sich das Zertifikat nicht mit dem richtigen Namen neu ausstellen, lockere die Prüfung nur für diesen einen LDAP-Server. Seit i-doit 36 gibt es in der [LDAP-Server-Konfiguration](index.md#server) die Felder **TLS Zertifikat** und **TLS-Zertifikatsprüfstrategie**: Lade das Zertifikat dort hoch und stelle die Strategie auf **Allow**. i-doit verwendet dann dieses Zertifikat für die Verbindung zu diesem Server und setzt sie auch fort, wenn das Zertifikat nicht gültig ist. Die Strategie wirkt nur, wenn ein Zertifikat ausgewählt ist.
+
+Nur wenn das nicht möglich ist, kannst du die Zertifikatsprüfung als letzten Ausweg für das gesamte System abschalten. Ergänze dazu in `/etc/ldap/ldap.conf` die folgende Zeile und starte Apache neu:
 
 ```text
 TLS_REQCERT never
 ```
 
-!!! warning "Die Verbindung bleibt verschlüsselt, aber die Identität des LDAP-Servers wird nicht mehr geprüft. Bevorzuge ein Zertifikat mit dem richtigen Hostnamen."
+!!! warning "Diese Einstellung gilt für jede LDAP-Verbindung des Servers, nicht nur für i-doit. Die Verbindung bleibt verschlüsselt, aber die Identität des LDAP-Servers wird nicht mehr geprüft. Bevorzuge ein Zertifikat mit dem richtigen Hostnamen."
