@@ -269,6 +269,9 @@ for dir in log/ imports/ temp/ upload/ src/lang/; do
     sudo find "$dir" -type d -exec chmod 770 {} \;
 done
 
+# Vorhandene Dateien mit eigenen Übersetzungen werden beim Speichern überschrieben:
+sudo find src/lang/ -name '*_custom.inc.php' -exec chmod 660 {} \;
+
 # Das Admin-Center schreibt die Konfigurationsdatei:
 sudo chmod 660 src/config.inc.php
 ```
@@ -331,7 +334,7 @@ Zusätzliche Authentifizierungsmechanismen lassen sich über den Apache Webserve
 
 Standardmäßig endet eine i-doit-Sitzung nach **3600** Sekunden (1 Stunde) ohne Aktivität. Für sicherheitskritische Umgebungen verkürzt du den Session-Timeout, damit vergessene Browserfenster nicht angemeldet bleiben, zum Beispiel auf **1800** (30 Minuten) oder weniger.
 
-Die Einstellung gilt systemweit und findet sich im [Admin-Center](../administration/admin-center.md) unter **System settings → Session → Session timeout**; der Wert wird in Sekunden angegeben.
+Den Standard für alle Mandanten setzt du im [Admin-Center](../administration/admin-center.md) unter **System settings → Session → Session timeout**; der Wert wird in Sekunden angegeben. Ein einzelner Mandant kann ihn mit der [Experteneinstellung](../administration/verwaltung/mandanten-name-verwaltung/experteneinstellungen.md) `session.time` überschreiben.
 
 ### API absichern
 
@@ -347,8 +350,8 @@ Die [JSON-RPC API](../i-doit-add-ons/api/index.md) ist ein mächtiges Werkzeug �
 </Location>
 ```
 
-- **Eigenen API-Benutzer anlegen** — verwende nicht den Admin-Account für API-Zugriffe. Lege einen dedizierten Benutzer mit minimalen Rechten an und setze die [Experteneinstellung](../administration/verwaltung/mandanten-name-verwaltung/experteneinstellungen.md) `api.authenticated-users-only` auf `1`, damit jede Anfrage zusätzlich zum API-Key gültige Benutzerdaten mitbringen muss.
-- **API deaktivieren** wenn sie nicht gebraucht wird — setze die [Experteneinstellung](../administration/verwaltung/mandanten-name-verwaltung/experteneinstellungen.md) `api.status` auf `0`; jede Anfrage wird dann mit einem Fehler beantwortet.
+- **Eigenen API-Benutzer anlegen** — verwende nicht den Admin-Account für API-Zugriffe. Lege einen dedizierten Benutzer mit minimalen Rechten an und setze die systemweite Einstellung `api.authenticated-users-only` unter [Admin-Center → Expert settings](../administration/admin-center.md#expert-settings-system-weit) auf `1`, damit jede Anfrage zusätzlich zum API-Key gültige Benutzerdaten mitbringen muss.
+- **API deaktivieren** wenn sie nicht gebraucht wird — setze **JSON-RPC API aktivieren** unter **Verwaltung → Add-ons → JSON-RPC API** auf **Nein** oder die Mandanten-[Experteneinstellung](../administration/verwaltung/mandanten-name-verwaltung/experteneinstellungen.md) `api.status` auf `0`; jede Anfrage wird dann mit einem Fehler beantwortet.
 
 ---
 

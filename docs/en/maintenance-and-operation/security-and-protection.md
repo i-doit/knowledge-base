@@ -269,6 +269,9 @@ for dir in log/ imports/ temp/ upload/ src/lang/; do
     sudo find "$dir" -type d -exec chmod 770 {} \;
 done
 
+# Existing custom translation files are overwritten when you save translations:
+sudo find src/lang/ -name '*_custom.inc.php' -exec chmod 660 {} \;
+
 # The Admin Center writes the configuration file:
 sudo chmod 660 src/config.inc.php
 ```
@@ -331,7 +334,7 @@ Additional authentication mechanisms can be set up via the Apache web server, e.
 
 By default, an i-doit session ends after **3600** seconds (1 hour) without activity. For security-critical environments, shorten the session timeout so that forgotten browser windows do not stay logged in, for example to **1800** (30 minutes) or less.
 
-The setting is system-wide and can be found in the [Admin Center](../administration/admin-center.md) under **System settings → Session → Session timeout**; the value is specified in seconds.
+The default for all tenants is set in the [Admin Center](../administration/admin-center.md) under **System settings → Session → Session timeout**; the value is specified in seconds. A single tenant can override it with the [expert setting](../administration/management/tenant-management/expert-settings.md) `session.time`.
 
 ### Secure the API
 
@@ -347,8 +350,8 @@ The [JSON-RPC API](../i-doit-add-ons/api/index.md) is a powerful tool -- and an 
 </Location>
 ```
 
-- **Create a dedicated API user** -- do not use the admin account for API access. Create a dedicated user with minimal permissions and set the [expert setting](../administration/management/tenant-management/expert-settings.md) `api.authenticated-users-only` to `1`, so that every request must carry valid user credentials in addition to the API key.
-- **Disable the API** if it is not needed -- set the [expert setting](../administration/management/tenant-management/expert-settings.md) `api.status` to `0`; every request is then answered with an error.
+- **Create a dedicated API user** -- do not use the admin account for API access. Create a dedicated user with minimal permissions and set the system-wide setting `api.authenticated-users-only` to `1` under [Admin Center → Expert settings](../administration/admin-center.md#expert-settings-system-wide), so that every request must carry valid user credentials in addition to the API key.
+- **Disable the API** if it is not needed -- set **Activate JSON-RPC API** to **No** under **Administration → Add-ons → JSON-RPC API**, or set the tenant [expert setting](../administration/management/tenant-management/expert-settings.md) `api.status` to `0`; every request is then answered with an error.
 
 ---
 
