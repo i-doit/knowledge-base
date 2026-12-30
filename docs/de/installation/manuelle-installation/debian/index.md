@@ -55,9 +55,9 @@ Optionale Pakete: `php-soap` (nur für den OTRS-Ticket-Connector) und `php-pgsql
 
 Die installierten Pakete für Apache Webserver, PHP und MariaDB bringen bereits Konfigurationsdateien mit. Es empfiehlt sich, abweichende Einstellungen in gesonderten Dateien zu speichern, anstatt die vorhandenen Konfigurationsdateien anzupassen. Bei jedem Paket-Upgrade würden die abweichenden Einstellungen bemängelt oder überschrieben werden. Die Einstellungen der Standardkonfiguration werden durch die benutzerdefinierten ergänzt bzw. überschrieben.
 
-### PHP
+### PHP-FPM
 
-Zunächst wird eine neue Datei erstellt und mit den nötigen Einstellungen befüllt:
+PHP läuft als **PHP-FPM** und wird über `mod_proxy_fcgi` an den Apache Webserver angebunden, genau so, wie es das [idoit-install Skript](../../automatische-installation.md) einrichtet. Zunächst wird eine neue Datei erstellt und mit den nötigen Einstellungen befüllt:
 
 ```shell
 sudo nano /etc/php/8.4/mods-available/i-doit.ini
@@ -112,10 +112,10 @@ sudo nano /etc/apache2/sites-available/i-doit.conf
 <!-- cSpell:disable -->
 ```shell
 <VirtualHost *:80>
-        ServerAdmin i-doit@example.net
+    ServerAdmin i-doit@example.net
 
-        DocumentRoot /var/www/html
-        DirectoryIndex index.php
+    DirectoryIndex index.php
+    DocumentRoot /var/www/html
 
     <Directory /var/www/html>
         ## See https://httpd.apache.org/docs/2.2/mod/core.html#allowoverride

@@ -832,6 +832,9 @@ session.cookie_lifetime = 0
 mysqli.default_socket = /var/run/mysqld/mysqld.sock
 ```
 
+!!! info "PHP-FPM"
+    Die folgenden Befehle gelten für das Apache-Modul mod_php. Wurde dein System mit dem idoit-install Skript oder nach unseren aktuellen [Installationsanleitungen](../installation/manuelle-installation/index.md) eingerichtet, läuft PHP als PHP-FPM. Lass dann im nächsten Befehl das Paket `libapache2-mod-php` weg, denn es aktiviert mod_php und stellt Apache auf `mpm_prefork` um. Überspringe außerdem weiter unten `a2dismod` und `a2enmod` und wechsle die PHP-FPM-Version wie in [PHP aktualisieren (Debian/Ubuntu)](../wartung-und-betrieb/php-update.md) beschrieben.
+
 Debian 12 ersetzt die PHP-7.4-Module nur dann durch PHP-8.2-Module, wenn sie mit den allgemeinen Paketnamen wie `php-curl` installiert wurden. Stelle sicher, dass alle PHP-Module installiert sind, die i-doit braucht:
 
 ```sh
