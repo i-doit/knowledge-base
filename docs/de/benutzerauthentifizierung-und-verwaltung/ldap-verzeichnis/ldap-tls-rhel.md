@@ -71,14 +71,14 @@ sudo systemctl restart httpd php-fpm
 Prüfe vom i-doit-Server aus, ob das Zertifikat für den Hostnamen vertraut wird, den du in der LDAP-Server-Konfiguration verwendest:
 
 ```shell
-echo | openssl s_client -connect ldap.synetics.test:636 2>/dev/null | grep "Verify return code"
+echo | openssl s_client -connect ldap.synetics.test:636 -verify_hostname ldap.synetics.test 2>/dev/null | grep "Verify return code"
 ldapsearch -x -H ldaps://ldap.synetics.test:636 -b "dc=synetics,dc=test" -s base
 ```
 
 | Ausgabe | Bedeutung |
 | ------- | --------- |
 | `Verify return code: 0 (ok)`, `ldapsearch` liefert ein Suchergebnis | Dem Zertifikat wird vertraut, LDAPS funktioniert. |
-| `Verify return code: 18 (self-signed certificate)` oder `21 (unable to verify the first certificate)`, `ldapsearch: Can't contact LDAP server (-1)` | Das Zertifikat ist noch nicht im Zertifikatsspeicher. Wiederhole Schritt 2 und prüfe die `.crt`-Datei im Anker-Verzeichnis. |
+| `Verify return code: 20 (unable to get local issuer certificate)`, `21 (unable to verify the first certificate)` oder, bei einem selbstsignierten Serverzertifikat, `18 (self-signed certificate)`, `ldapsearch: Can't contact LDAP server (-1)` | Das Zertifikat ist noch nicht im Zertifikatsspeicher. Wiederhole Schritt 2 und prüfe die `.crt`-Datei im Anker-Verzeichnis. |
 | `Verify return code: 62 (hostname mismatch)` | Das Zertifikat enthält den Hostnamen nicht, mit dem du dich verbindest. Verwende den Namen aus dem Zertifikat (CN oder Subject Alternative Name) als **Host** in der LDAP-Server-Konfiguration von i-doit. |
 
-Trage den Server danach in i-doit unter **Verwaltung → Import und Schnittstellen → LDAP → Server** mit **TLS** = `LDAPS` (Port 636) oder `STARTTLS` (Port 389) ein, siehe [LDAP-Verzeichnis](index.md#server).
+Trage den Server danach in i-doit unter **Verwaltung → Import und Schnittstellen → LDAP → Server** mit **TLS** = `LDAPS` (Port 636) oder `STARTTLS` (Port 389) ein, siehe [LDAP-Verzeichnis](index.md#server). Alternativ zum Zertifikatsspeicher des Systems kannst du das Zertifikat seit i-doit 36 pro LDAP-Server im Feld **TLS Zertifikat** hochladen und dort eine **TLS-Zertifikatsprüfstrategie** wählen.

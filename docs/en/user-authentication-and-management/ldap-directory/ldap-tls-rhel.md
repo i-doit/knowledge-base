@@ -71,14 +71,14 @@ sudo systemctl restart httpd php-fpm
 Check from the i-doit server whether the certificate is trusted for the host name you use in the LDAP server configuration:
 
 ```shell
-echo | openssl s_client -connect ldap.synetics.test:636 2>/dev/null | grep "Verify return code"
+echo | openssl s_client -connect ldap.synetics.test:636 -verify_hostname ldap.synetics.test 2>/dev/null | grep "Verify return code"
 ldapsearch -x -H ldaps://ldap.synetics.test:636 -b "dc=synetics,dc=test" -s base
 ```
 
 | Output | Meaning |
 | ------ | ------- |
 | `Verify return code: 0 (ok)`, `ldapsearch` returns a search result | Certificate is trusted, LDAPS works. |
-| `Verify return code: 18 (self-signed certificate)` or `21 (unable to verify the first certificate)`, `ldapsearch: Can't contact LDAP server (-1)` | The certificate is not in the trust store yet. Repeat step 2 and check the `.crt` file in the anchor directory. |
+| `Verify return code: 20 (unable to get local issuer certificate)`, `21 (unable to verify the first certificate)` or, for a self-signed server certificate, `18 (self-signed certificate)`, `ldapsearch: Can't contact LDAP server (-1)` | The certificate is not in the trust store yet. Repeat step 2 and check the `.crt` file in the anchor directory. |
 | `Verify return code: 62 (hostname mismatch)` | The certificate does not contain the host name you connect to. Use the name from the certificate (CN or Subject Alternative Name) as **Host** in the i-doit LDAP server configuration. |
 
-Then enter the server in i-doit under **Administration → Import and Interfaces → LDAP → Server** with **TLS** set to `LDAPS` (port 636) or `STARTTLS` (port 389), see [LDAP Directory](index.md#server).
+Then enter the server in i-doit under **Administration → Import and Interfaces → LDAP → Server** with **TLS** set to `LDAPS` (port 636) or `STARTTLS` (port 389), see [LDAP Directory](index.md#server). As an alternative to the system trust store, since i-doit 36 you can upload the certificate per LDAP server in the field **TLS-Certificate** and choose a **TLS-certificate checking strategy** there.
