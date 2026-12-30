@@ -164,6 +164,7 @@ E-Mail-Konfiguration für [Benachrichtigungen](../auswertungen/benachrichtigunge
 | Key                           | Standard | Was passiert wenn du es änderst?                                                                                     |
 | ----------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
 | `security.passwort.minlength` | (leer)   | Mindestlänge für Benutzerpasswörter. Setze diesen Wert in Produktionsumgebungen auf mindestens **8**, besser **12**. |
+| `system.verify-ip-between-requests` | `1` | i-doit bindet die Session an den Client: Bei jeder Anfrage wird geprüft, ob IP-Adresse und Browser (User Agent) noch zu den Werten vom Login passen. Bei einer Abweichung wird die Session beendet und der Benutzer abgemeldet. Seit i-doit 33 kannst du diese Prüfung mit diesem Key abschalten. Setze den Wert auf `0`, wenn sich die IP-Adresse des Clients zwischen den Anfragen ändern kann, zum Beispiel im Mobilfunknetz, über ein VPN, beim Wechsel zwischen IPv4 und IPv6 oder wenn dein Proxy oder Load Balancer den Header `X-Forwarded-For` nicht weitergibt. Der Key ist erst gelistet, wenn du ihn anlegst: Trage Key und Wert in die leere Zeile am Ende der Tabelle ein und speichere. |
 
 ### Begrenzung der Login-Versuche
 

@@ -80,6 +80,7 @@ If you cannot log in, there are several possible causes:
 
 - **"Lost link to database"** — the database connection is interrupted. Detailed help can be found in the article ["Lost link to database"](lost-link-to-database.md).
 - **Session timeout incorrectly configured** — a value that is too low can cause you to be logged out immediately after logging in. Read [No login after changing the session timeout](no-login-after-session-timeout.md).
+- **Logged out again after a few clicks** — i-doit binds the session to the client IP address and the browser. If the IP address changes between requests, the session ends. This happens in a mobile network, with a VPN, when the client switches between IPv4 and IPv6, or behind a proxy or load balancer that does not pass the `X-Forwarded-For` header. Since i-doit 33 you can skip this check: set the key `system.verify-ip-between-requests` to `0` in the expert settings of the **Admin Center**, see [Admin Center](../../administration/admin-center.md#security-and-passwords). The key has no effect in the expert settings of a tenant under **Administration**.
 - **LDAP problems** — if LDAP users cannot log in, check the LDAP configuration and the debug log. For TLS connections, the article [LDAP via TLS](ldap-via-tls.md) helps.
 - **Admin Center login** — the Admin Center uses separate credentials. If the password is forgotten, it can only be reset via the [CLI tool](../../automation-and-integration/cli/index.md). See [Admin Center](../../administration/admin-center.md).
 
