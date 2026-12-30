@@ -372,7 +372,7 @@ Two kinds of data are affected by this and need a persistent place:
 
 ### Add-ons
 
-An add-on installed through the **Subscription Center** or by uploading a ZIP in the UI is unpacked into the application tree (`src/classes/modules/<identifier>`) and disappears with the next recreate. Install add-ons through the volume instead:
+An add-on installed through the **Add-on & Subscription Center** or by uploading a ZIP in the UI is unpacked into the application tree (`src/classes/modules/<identifier>`) and disappears with the next recreate. Install add-ons through the volume instead:
 
 1. Copy the add-on ZIP into `addons-to-install/` on the `app` volume, for example:
 <!-- cSpell:disable -->
@@ -387,7 +387,7 @@ Add-ons placed this way are re-linked on every start, so they survive recreates 
 
 ### Custom translations and renamings
 
-Changes made under **Administration → Multilingual support** (see [Multilingual support](../../administration/multilingual-support.md)) are written to `src/lang/<abbr>_custom.inc.php` inside the application tree, so they are lost on recreate. Until the image persists them itself, keep a copy outside the container and put it back with a derived image or a bind mount:
+Changes made under **Administration → Data view → Language profiles** (see [Multilingual support](../../administration/multilingual-support.md)) are written to `src/lang/<abbr>_custom.inc.php` inside the application tree, so they are lost on recreate. Until the image persists them itself, keep a copy outside the container and put it back with a derived image or a bind mount:
 
 === "Derived image"
 
@@ -407,7 +407,7 @@ Changes made under **Administration → Multilingual support** (see [Multilingua
           - ./lang/de_custom.inc.php:/var/www/idoit/updates/versions/39/files/src/lang/de_custom.inc.php
     ```
 
-    The file must be writable by the web server user (UID 33), otherwise saving in **Multilingual support** fails. Adjust the version in the path after an update.
+    Create the file on the host before the first start, for example by copying it out of the running container with `sudo docker compose cp app:/var/www/html/src/lang/de_custom.inc.php ./lang/de_custom.inc.php`. If the file is missing on the host, Docker creates a directory with that name and saving translations fails. The file must be writable by the web server user (UID 33), otherwise saving under **Language profiles** fails. Adjust the version in the path after an update.
 
 ## Update
 
