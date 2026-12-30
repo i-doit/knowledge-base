@@ -77,7 +77,7 @@ Settings that must be configured to establish the connection to the JDisc instan
 | **Version check**  | Only relevant for very old JDisc versions                        |
 
 !!! info "Changing the password of the read-only database user"
-    The connector logs on to the JDisc database with the read-only user `postgresro`. Its password is set in JDisc, not in i-doit: stop JDisc Discovery and select **Administration → Database → Change Read-Only Password** (the menu item **Change Password** next to it changes the administrative database password instead). Afterwards, enter the new password in the **Password** field of the Discovery Server entry in i-doit and run the **Configuration Check**. Details: [JDisc Discovery Administration Guide](https://jdisc.com/guides/JDisc%20Discovery%20AdministrationGuide.pdf), section *Change The Database Password*.
+    The connector logs on to the JDisc database with the read-only user `postgresro`. Its password is set in JDisc, not in i-doit: stop JDisc Discovery and select **Administration → Database → Change Read-Only Password** (the menu item **Change Password** next to it changes the administrative database password instead). Afterwards, enter the new password in the **Password** field of the Discovery Server entry in i-doit and click **Check Configuration**. Details: [JDisc Discovery Administration Guide](https://jdisc.com/guides/JDisc%20Discovery%20AdministrationGuide.pdf), section *Change The Database Password*.
 
 <!--[![discovery-server-common-settings-de](../../assets/images/de/i-doit-add-ons/jdisc-connector/discovery-server-discovery-settings-de.png)](../../assets/images/de/i-doit-add-ons/jdisc-connector/discovery-server-discovery-settings-de.png)-->
 
@@ -95,7 +95,7 @@ Settings that must be configured to establish the connection to the JDisc instan
 | **Timeout**                 | Value after which a timeout occurs                        |
 | **Import retries**          | Value that determines how many times an import is retried |
 
-!!! info "The settings can be checked after saving by displaying the created entry and clicking the buttons `Configuration Check`, `Discovery Check` and `GraphQL Check` "
+!!! info "The settings can be checked after saving by displaying the created entry and clicking the buttons `Check Configuration`, `Check Discovery` and `Check GraphQL`"
 
 ### Sync Profile
 
