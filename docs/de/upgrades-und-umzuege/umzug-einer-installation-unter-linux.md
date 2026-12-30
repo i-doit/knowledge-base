@@ -65,13 +65,16 @@ Das alte System sollte bereits während des Umzugs nicht mehr produktiv verwende
         ```
         <!-- cSpell:enable -->
 
-2. Die Datenbanken in eine Datei speichern "dumpen" und mit gz packen:
+2. Die Systemdatenbank und alle Mandanten-Datenbanken in eine Datei speichern ("dumpen") und mit gz packen. Passe die Datenbanknamen an deine Installation an (siehe `$g_db_system` in `src/config.inc.php` und die Tabelle `isys_mandator`):
 
     <!-- cSpell:disable -->
     ```shell
-    mysqldump -hlocalhost -uroot -p --all-databases | gzip -9 > /tmp/idoit-backup.sql.gz
+    mysqldump -hlocalhost -uroot -p --databases idoit_system idoit_data | gzip -9 > /tmp/idoit-backup.sql.gz
     ```
     <!-- cSpell:enable -->
+
+    !!! warning "Kein `--all-databases` verwenden"
+        Ein Dump aller Datenbanken enthält auch die Systemdatenbank `mysql` mit den Benutzerkonten und Rechten des alten Servers. Beim Import auf dem neuen System überschreibt er die dort angelegten Konten und schlägt zwischen unterschiedlichen MariaDB-Versionen fehl.
 
 3. Dann die Dateien und den Datenbank dump auf den neuen Host übertragen:
 
@@ -123,6 +126,19 @@ Das alte System sollte bereits während des Umzugs nicht mehr produktiv verwende
     ```
     <!-- cSpell:enable -->
 
+    !!! info "Fehler `ERROR at line 1: Unknown command '\\-'`"
+        Neuere MariaDB-Versionen schreiben die Zeile `/*!999999\- enable the sandbox mode */` in die erste Zeile eines Dumps, die ältere MariaDB-Versionen nicht importieren können. Entferne diese erste Zeile aus der SQL-Datei und wiederhole den Import.
+
+    Der Dump enthält den Datenbankbenutzer von i-doit und seine Berechtigungen nicht. Existiert dieser Benutzer auf dem neuen System noch nicht, melde dich mit `mysql -uroot -p` an und lege ihn mit dem Benutzernamen und Passwort aus `src/config.inc.php` (`$g_db_system`) an. Berechtige ihn für die Systemdatenbank und alle Mandanten-Datenbanken:
+
+    <!-- cSpell:disable -->
+    ```sql
+    CREATE USER IF NOT EXISTS 'idoit'@'localhost' IDENTIFIED BY 'mypasswd';
+    GRANT ALL PRIVILEGES ON idoit_system.* TO 'idoit'@'localhost';
+    GRANT ALL PRIVILEGES ON idoit_data.* TO 'idoit'@'localhost';
+    ```
+    <!-- cSpell:enable -->
+
 3. Sollten die Dateisystem Rechte nicht mehr korrekt sein:
 
     ```shell
@@ -138,11 +154,13 @@ Das alte System sollte bereits während des Umzugs nicht mehr produktiv verwende
     sudo rm -r temp/*
     ```
 
-5. Es sollte kontrolliert werden, ob die Datei .htaccess kopiert wurde:
+5. Kontrolliere die Apache-Konfiguration. Systeme, die mit dem idoit-install Skript oder nach unseren [Installationsanleitungen](../installation/manuelle-installation/index.md) eingerichtet wurden, laufen mit `AllowOverride None` und tragen die Regeln der Datei `.htaccess` in der VirtualHost-Konfiguration. Stelle zuerst sicher, dass die Datei `.htaccess` mitkopiert wurde:
 
     ```shell
     ls -lha /var/www/html/.htaccess
     ```
+
+    Vergleiche danach ihre Regeln mit der VirtualHost-Konfiguration des neuen Systems, unter Debian zum Beispiel `/etc/apache2/sites-available/i-doit.conf`, und übernimm Abweichungen.
 
 </div>
 

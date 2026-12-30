@@ -63,8 +63,8 @@ Im Gegensatz zu i-doit open verfügt i-doit über ein umfangreiches [Rechtesyste
 
 So erhältst du vollen Zugriff:
 
-1. Rufe **Verwaltung → Rechtesystem → Rechtesystem zurücksetzen** auf.
-2. Gib die Credentials für das [Admin-Center](../administration/admin-center.md) ein.
+1. Rufe **Verwaltung → Berechtigungen → Rechtesystemfehler lösen** auf.
+2. Gib die Zugangsdaten für das [Admin-Center](../administration/admin-center.md) ein und klicke auf **Ausführen**.
 
 Anschließend konfigurierst du die Rechte für weitere Personen und Personengruppen.
 
